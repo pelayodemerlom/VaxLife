@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=evidence-fingerprint-height-1"
+            rel="stylesheet"
+        >
+
+        <title>VaxLife Evidence Engine | VaxLife</title>
+    </head>
+
+    <body class="evidence-engine-index-page">
+        {% set app_header_extra_class = "evidence-engine-topbar" %}
+        {% include "partials/_app_header.html" %}
+
+        <header>
+
+            <h2 class="evidence-engine-title">VaxLife Evidence Engine</h2>
+
+            <p class="evidence-engine-introduction">
+                Vaccination decisions deserve more than a list of facts.
+                The VaxLife Evidence Engine brings together carefully curated
+                evidence on disease burden, protection, durability, safety
+                and adverse events in a clear Evidence Fingerprint, helping
+                you understand what the evidence means before making an
+                informed decision.
+            </p>
+        </header>
+
+        <main>
+            <div class="evidence-engine-introduction">
+                <h2 class="evidence-fingerprint-title">VaxLife Evidence Fingerprint</h2>
+
+                <p class="evidence-engine-subtext">
+                    Explore the evidence behind each vaccination through a
+                    clear, structured view of disease burden, protection,
+                    durability, safety and adverse events.
+                </p>
+
+                <p class="evidence-engine-subtext">
+                    VaxLife brings together carefully curated evidence to help
+                    you understand the benefits and risks of vaccination and
+                    make more informed decisions.
+                </p>
+            </div>
+
+            <div
+                class="evidence-membership-legend"
+                aria-label="Vaccination calendar membership colours"
+            >
+                <span class="evidence-legend-item">
+                    <span
+                        class="evidence-legend-colour evidence-membership-1"
+                        aria-hidden="true"
+                    ></span>
+                    Healthy Child
+                </span>
+
+                <span class="evidence-legend-item">
+                    <span
+                        class="evidence-legend-colour evidence-membership-2"
+                        aria-hidden="true"
+                    ></span>
+                    Healthy Adult
+                </span>
+
+                <span class="evidence-legend-item">
+                    <span
+                        class="evidence-legend-colour evidence-membership-3"
+                        aria-hidden="true"
+                    ></span>
+                    Adult Living with HIV
+                </span>
+            </div>
+
+            <div class="evidence-vaccine-grid">
+                {% for vaccine in vaccines %}
+                    <a
+                        class="evidence-vaccine-card"
+                        href="{{ url_for(
+                            'vaccine_safety_risks',
+                            vaccine_id=vaccine.id
+                        ) }}"
+                    >
+                        <span
+                            class="evidence-membership-strip"
+                            aria-hidden="true"
+                        >
+                            {% if vaccine.memberships %}
+                                {% for membership in vaccine.memberships %}
+                                    <span
+                                        class="evidence-membership-colour evidence-membership-{{ membership.id }}"
+                                    ></span>
+                                {% endfor %}
+                            {% else %}
+                                <span
+                                    class="evidence-membership-colour evidence-membership-neutral"
+                                ></span>
+                            {% endif %}
+                        </span>
+
+                        <span class="evidence-vaccine-content">
+                            <strong class="evidence-vaccine-short-name">
+                                {{ vaccine.short_name }}
+                            </strong>
+
+                            <span class="evidence-vaccine-full-name">
+                                {{ vaccine.vaccine_name }}
+                            </span>
+                        </span>
+
+                        {% if vaccine.memberships %}
+                            <span
+                                class="evidence-membership-badges"
+                                aria-label="Included in"
+                            >
+                                {% for membership in vaccine.memberships %}
+                                    <span
+                                        class="evidence-membership-badge evidence-membership-{{ membership.id }}"
+                                    >
+                                        {{ membership.name }}
+                                    </span>
+                                {% endfor %}
+                            </span>
+                        {% endif %}
+
+                        <span class="evidence-vaccine-action">
+                            Explore evidence
+                            <span aria-hidden="true">→</span>
+                        </span>
+                    </a>
+                {% endfor %}
+            </div>
+
+            
+
+            
+
+            <script>
+                /*
+                EVIDENCE CARD ORDER — PROPOSED BY PELAYO
+
+                PSEUDOCODE:
+                READ memberships from the badges already rendered.
+                PUT single-calendar cards in this order:
+                    Healthy Child,
+                    Healthy Adult,
+                    Adult Living with HIV.
+                PUT multi-calendar cards afterwards.
+                PRESERVE original order within each category.
+                MOVE existing nodes; do not recreate any card.
+                */
+
+                (() => {
+                    const grid = document.querySelector(
+                        ".evidence-vaccine-grid"
+                    );
+
+                    if (!grid) {
+                        return;
+                    }
+
+                    const singleCalendarOrder = new Map([
+                        ["Healthy Child", 0],
+                        ["Healthy Adult", 1],
+                        ["Adult Living with HIV", 2],
+                    ]);
+
+                    const cards = Array.from(
+                        grid.querySelectorAll(
+                            ":scope > .evidence-vaccine-card"
+                        )
+                    );
+
+                    const orderedCards = cards
+                        .map((card, originalPosition) => {
+                            const memberships = Array.from(
+                                card.querySelectorAll(
+                                    ".evidence-membership-badge"
+                                )
+                            ).map(
+                                (badge) => badge.textContent.trim()
+                            );
+
+                            const category = memberships.length === 1
+                                ? (
+                                    singleCalendarOrder.get(
+                                        memberships[0]
+                                    ) ?? 3
+                                )
+                                : 3;
+
+                            return {
+                                card,
+                                category,
+                                originalPosition,
+                            };
+                        })
+                        .sort((left, right) => (
+                            left.category - right.category
+                            || left.originalPosition
+                                - right.originalPosition
+                        ));
+
+                    orderedCards.forEach(
+                        ({ card }) => grid.appendChild(card)
+                    );
+
+                    grid.dataset.evidenceCardOrderApplied = "true";
+                })();
+            </script>
+<p class="page-links">
+                
+            </p>
+        </main>
+    
+        {% set app_footer_extra_class = "evidence-engine-footer" %}
+        {% include "partials/_app_footer.html" %}
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{#
+    ============================================================
+    VAXLIFE — REUSABLE INTERFACE ARCHITECTURE
+    ============================================================
+
+    PSEUDOCODE
+
+    FOR every VaxLife page:
+
+        INSPECT the rendered result visually.
+
+        IDENTIFY:
+            repeated content;
+            repeated visual components;
+            repeated navigation;
+            repeated behaviour;
+            genuine page-specific exceptions.
+
+        IF an element appears on more than one page:
+            implement it once as a shared Jinja component;
+            keep its principal CSS in one shared definition;
+            include it in every applicable template;
+            do not duplicate its HTML or behaviour.
+
+        REUSABLE ELEMENTS INCLUDE:
+            brand and rotating compass;
+            page headers and logout;
+            complete educational footer;
+            profile identity;
+            action navigation;
+            cards and information blocks;
+            tables and table headings;
+            status indicators;
+            warnings and educational notices.
+
+        IF a genuine variation is required:
+            configure the shared component with variables;
+            preserve its common structure;
+            do not create an independent copy.
+
+        BEFORE modifying a shared component:
+            identify every page that uses it.
+
+        AFTER modifying it:
+            inspect every affected page visually;
+            verify responsive behaviour;
+            confirm that old page-specific CSS does not override it.
+
+    OBJECTIVE:
+        one correction updates every applicable page;
+        repeated functionality remains reusable;
+        every page follows the same visual language.
+    ============================================================
+#}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final" rel="stylesheet">
+    <title>{{ profile.name }} | VaxLife</title>
+</head>
+
+<body class="profile-page">
+
+<header class="profile-page-header">
+    {% set app_brand_extra_class = "profile-brand" %}
+    {% set app_brand_compass_extra_class = "profile-brand-compass" %}
+    {% set app_brand_wordmark_extra_class = "" %}
+    {% include "partials/_app_brand.html" %}
+</header>
+
+<main class="profile-page-main">
+
+    <div class="profile-summary-hero">
+        <div>
+            <p class="profile-eyebrow">Personal profile</p>
+            <h1>{{ profile.name }}</h1>
+            <p class="profile-category">{{ profile.profile_category }}</p>
+        </div>
+
+        <a class="profile-logout-link" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+
+    <div class="profile-section-intro">
+        <div>
+            <p class="profile-eyebrow">Profile summary</p>
+            <h2>Profile context</h2>
+        </div>
+        <p>The information currently used to organise this profile and its vaccination guidance.</p>
+    </div>
+
+    <div class="profile-summary-grid">
+
+        <div class="profile-summary-card profile-card-blue">
+            <div class="profile-card-number">01</div>
+            <p class="profile-card-label">Personal details</p>
+            <h3>Identity</h3>
+
+            <dl class="profile-facts">
+                <div>
+                    <dt>Date of birth</dt>
+                    <dd>{{ profile.date_of_birth }}</dd>
+                </div>
+                <div>
+                    <dt>Sex</dt>
+                    <dd>{{ profile.sex }}</dd>
+                </div>
+                <div>
+                    <dt>Relationship</dt>
+                    <dd>{{ profile.relationship }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="profile-summary-card profile-card-teal">
+            <div class="profile-card-number">02</div>
+            <p class="profile-card-label">Vaccination context</p>
+            <h3>Clinical profile</h3>
+
+            <dl class="profile-facts">
+                <div>
+                    <dt>Clinical profile</dt>
+                    <dd>{{ profile.profile_category }}</dd>
+                </div>
+                <div>
+                    <dt>Sexual risk</dt>
+                    <dd>{% if profile.sexual_risk == 1 %}Yes{% else %}No{% endif %}</dd>
+                </div>
+
+                {% if profile.profile_category == "Adult Living with HIV" %}
+                <div>
+                    <dt>CD4 range</dt>
+                    <dd>
+                        {% if profile.low_cd4 == 1 %}
+                            CD4 &lt; 200 cells/µL
+                        {% else %}
+                            CD4 ≥ 200 cells/µL
+                        {% endif %}
+                    </dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+
+        <div class="profile-summary-card profile-card-warm">
+            <div class="profile-card-number">03</div>
+            <p class="profile-card-label">Reference calendar</p>
+            <h3>Location</h3>
+
+            <dl class="profile-facts">
+                <div>
+                    <dt>Country</dt>
+                    <dd>{{ profile.country }}</dd>
+                </div>
+                <div>
+                    <dt>Region</dt>
+                    <dd>{{ profile.region }}</dd>
+                </div>
+            </dl>
+        </div>
+
+    </div>
+
+    <div class="profile-action-grid">
+
+        <div class="profile-action-card profile-record-card">
+            <div class="profile-action-icon" aria-hidden="true">✓</div>
+
+            <div>
+                <p class="profile-card-label">Vaccination history</p>
+                <h3>Personal Vaccination Record</h3>
+                <p>
+                    View recorded vaccinations, add new entries and keep
+                    this profile up to date.
+                </p>
+            </div>
+
+            <a
+                class="button button-primary profile-primary-action"
+                href="{{ url_for(
+                    'personal_vaccination_record',
+                    profile_id=profile.id
+                ) }}"
+            >
+                Vaccination Record <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="profile-action-card profile-delete-card">
+            <div class="profile-action-icon profile-delete-icon" aria-hidden="true">×</div>
+
+            <div>
+                <p class="profile-card-label profile-delete-label">
+                    Personal data
+                </p>
+
+                <h3>Delete profile</h3>
+
+                <p>
+                    Permanently delete this profile, its complete vaccination
+                    history and its saved reminders. Your account and other
+                    profiles will remain available.
+                </p>
+            </div>
+
+            <form
+                class="profile-delete-form"
+                method="post"
+                action="{{ url_for(
+                    'delete_profile',
+                    profile_id=profile.id
+                ) }}"
+                onsubmit="return confirm(
+                    'Permanently delete this profile, its vaccination history and its reminders? This action cannot be undone.'
+                );"
+            >
+                <button
+                    class="profile-delete-button"
+                    type="submit"
+                >
+                    Delete profile
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="profile-return-row">
+        <a class="profile-return-link" href="{{ url_for('account') }}">
+            <svg class="profile-return-compass" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="31" fill="#2fa9a3"></circle>
+                <path d="M50 3 L59 39 L50 35 L41 39 Z" fill="#174c70"></path>
+                <path d="M97 50 L61 59 L65 50 L61 41 Z" fill="#174c70"></path>
+                <path d="M50 97 L41 61 L50 65 L59 61 Z" fill="#174c70"></path>
+                <path d="M3 50 L39 41 L35 50 L39 59 Z" fill="#174c70"></path>
+                <circle cx="50" cy="50" r="18" fill="#ffffff"></circle>
+                <rect x="44" y="31" width="12" height="38" rx="2" fill="#2fa9a3"></rect>
+                <rect x="31" y="44" width="38" height="12" rx="2" fill="#2fa9a3"></rect>
+            </svg>
+            <span aria-hidden="true">←</span>
+            <strong>Return to account</strong>
+        </a>
+    </div>
+
+</main>
+</body>
+</html>

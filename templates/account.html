@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Account | VaxLife</title>
+    </head>
+
+    <body class="account-page">
+        {% if demo_session %}
+            <aside class="demo-notice" role="note">
+                <div>
+                    <strong>Temporary VaxLife demo</strong>
+                    <span>
+                        Create profiles with fictional information only.
+                        End the demo to delete them immediately; abandoned
+                        demo data is removed within 12 hours.
+                    </span>
+                </div>
+            </aside>
+        {% endif %}
+
+        <header class="account-header">
+            <a
+                class="account-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span>VaxLife</span>
+            </a>
+        </header>
+
+        <main class="account-main">
+            <!-- BLOCK 1: ACCOUNT AND PROFILES -->
+            <section
+                class="account-overview"
+                aria-labelledby="account-welcome-heading"
+            >
+                <div class="account-welcome">
+                    <div>
+                        <p class="account-eyebrow">
+                            {{
+                                "Your temporary VaxLife demo"
+                                if demo_session
+                                else "Your VaxLife account"
+                            }}
+                        </p>
+
+                        <h1 id="account-welcome-heading">
+                            Welcome, {{ account.account_name }}
+                        </h1>
+
+                        {% if demo_session %}
+                            <p class="account-email">
+                                No email address or password has been collected.
+                            </p>
+                        {% else %}
+                            <p class="account-email">
+                                You are logged in as
+                                <strong>{{ account.email }}</strong>.
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <a
+                        class="account-logout"
+                        href="{{ url_for('logout') }}"
+                    >
+                        {{ "End demo" if demo_session else "Log out" }}
+                    </a>
+                </div>
+
+                <div class="account-profiles-heading">
+                    <div>
+                        <p class="account-section-label">
+                            Personal profiles
+                        </p>
+
+                        <h2>Your profiles</h2>
+
+                        <p>
+                            Open a profile or continue to its personal
+                            vaccination record.
+                        </p>
+                    </div>
+
+                    <a
+                        class="button button-primary account-create-profile"
+                        href="{{ url_for('create_profile') }}"
+                    >
+                        <span aria-hidden="true">＋</span>
+                        <span>Create profile</span>
+                    </a>
+                </div>
+
+                {% if profiles %}
+                    <div class="account-profile-grid">
+                        {% for profile in profiles %}
+                            <article class="account-profile-card">
+                                <div
+                                    class="account-profile-icon"
+                                    aria-hidden="true"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="8" r="4"></circle>
+                                        <path d="M4.5 21c.7-4.5 3.2-7 7.5-7s6.8 2.5 7.5 7"></path>
+                                    </svg>
+                                </div>
+
+                                <div class="account-profile-content">
+                                    <a
+                                        class="account-profile-name"
+                                        href="{{ url_for(
+                                            'profile',
+                                            profile_id=profile.id
+                                        ) }}"
+                                    >
+                                        {{ profile.name }}
+                                    </a>
+
+                                    <div class="account-profile-meta">
+                                        <span>
+                                            {{ profile.profile_category }}
+                                        </span>
+
+                                        <span>
+                                            {{ profile.relationship }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <a
+                                    class="account-record-link"
+                                    href="{{ url_for(
+                                        'personal_vaccination_record',
+                                        profile_id=profile.id
+                                    ) }}"
+                                >
+                                    <span>Vaccination Record</span>
+                                    <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="account-empty-profiles">
+                        <div aria-hidden="true">＋</div>
+
+                        <p>
+                            <strong>No profiles created yet</strong>
+                            Add your first profile to begin using the personal
+                            vaccination area.
+                        </p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- BLOCK 2: HEALTH-DATA CONTROL AND DELETION -->
+            <section
+                class="account-data-control"
+                aria-labelledby="health-data-control-heading"
+            >
+                <div class="account-data-information">
+                    <div class="account-data-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3l7 3v5c0 4.7-2.8 8.3-7 10-4.2-1.7-7-5.3-7-10V6z"></path>
+                            <path d="M8 12h8M12 8v8"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="account-data-label">
+                            Data control
+                        </p>
+
+                        <h2 id="health-data-control-heading">
+                            {{
+                                "Control of your demonstration data"
+                                if demo_session
+                                else "Control of your health data"
+                            }}
+                        </h2>
+
+                        {% if demo_session %}
+                            <p>
+                                This public environment is designed only for
+                                fictional profiles. It does not provide
+                                permanent storage and must not be used for real
+                                personal or health information.
+                            </p>
+                        {% else %}
+                            <p>
+                                VaxLife stores personal profiles, vaccination
+                                histories and reminders. Because these records
+                                may contain sensitive health information, you
+                                remain in control of whether they are retained.
+                            </p>
+                        {% endif %}
+
+                        <p>
+                            You can delete an individual vaccination record,
+                            delete one profile with all data associated with
+                            that person, or permanently delete this account and
+                            every profile, vaccination record and reminder it
+                            contains.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="account-danger-zone"
+                    aria-labelledby="delete-account-heading"
+                >
+                    <p class="account-danger-label">
+                        Permanent action
+                    </p>
+
+                    <h2 id="delete-account-heading">
+                        Delete account
+                    </h2>
+
+                    <p>
+                        This permanently deletes your account and all
+                        associated profiles, vaccination histories and
+                        reminders. It removes all personal and health data
+                        stored under this account.
+                    </p>
+
+                    <p class="account-danger-warning">
+                        This action cannot be undone.
+                    </p>
+
+                    <form
+                        method="post"
+                        action="{{ url_for('delete_account') }}"
+                        onsubmit="return confirm(
+                            'Permanently delete your account, all profiles, vaccination records and reminders? This action cannot be undone.'
+                        );"
+                    >
+                        <button
+                            class="button account-delete-button"
+                            type="submit"
+                        >
+                            Delete account and all data
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- BLOCK 3: RETURN-TO-HOME FOOTER -->
+        <footer class="account-footer">
+            <div class="account-footer-inner">
+                <a
+                    class="calendars-footer-home"
+                    href="{{ url_for('index') }}"
+                >
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                    >
+                    <span aria-hidden="true">←</span>
+                    <span>Return to Home</span>
+                </a>
+
+                <div class="account-footer-grid">
+                    <section>
+                        <h2>Personal record reference</h2>
+
+                        <p>
+                            VaxLife helps organise profiles, vaccination
+                            histories and user-selected reminder dates.
+                            It is not an official medical record.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>VaxLife — CS50x Final Project</h2>
+
+                        <p>
+                            VaxLife is an educational project and is not
+                            intended for clinical use or as a substitute for
+                            advice from a qualified healthcare professional.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

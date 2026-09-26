@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vaxlife-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/prepare_runtime_database.py
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: VAXLIFE_DEMO_MODE
+        value: "1"
+      - key: VAXLIFE_SECURE_COOKIES
+        value: "1"
+      - key: VAXLIFE_DATABASE_PATH
+        value: vaxlife_runtime.db
+      - key: VAXLIFE_MAX_ACTIVE_ACCOUNTS
+        value: 200

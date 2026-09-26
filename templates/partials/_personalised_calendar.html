@@ -1,0 +1,397 @@
+{#
+    SHARED PERSONALISED CALENDAR
+
+    REUSABILITY PRINCIPLE PROPOSED BY PELAYO:
+
+        This complete calendar already existed and had been visually
+        approved on the successful-vaccination confirmation page.
+
+        Reuse the same component wherever the personalised calendar
+        is required instead of creating or styling another copy.
+
+    INPUT:
+        profile
+        calendar_context
+        complete_calendar
+        saved_reminders
+        reminder_feedback
+
+    RESPONSIBILITIES:
+        render the calendar introduction;
+        explain Decision Engine statuses;
+        explain reminder behaviour;
+        render every vaccine and dose;
+        render stored and applicable states;
+        render reminder controls.
+
+    DO NOT IMPLEMENT HERE:
+        new Decision Engine logic;
+        parallel status classification;
+        database writes outside existing forms;
+        page-specific copies of this calendar.
+#}
+
+<section class="vaccination-result-section calendar-section personalised-calendar-component">
+                <h2>
+                    Complete vaccination calendar —
+                    {{ profile.profile_category }}
+                </h2>
+
+                <div class="section-explanation">
+                    <p>
+                        Explore your complete personalised vaccination
+                        calendar. The VaxLife Decision Engine identifies
+                        vaccinations that may apply and explains why.
+                    </p>
+
+                    <p>
+                        For vaccinations that may apply, you can save a
+                        future reminder date for later consultation.
+                    </p>
+                </div>
+
+                <div class="calendar-status-guide">
+                    <p>
+                        <span
+                            class="status-dot status-dot-recorded"
+                        ></span>
+
+                        <strong>Recorded:</strong>
+
+                        this vaccination and dose are already recorded
+                        in your VaxLife vaccination history.
+                    </p>
+
+                    <p>
+                        <span
+                            class="status-dot status-dot-may-apply"
+                        ></span>
+
+                        <strong>May apply now:</strong>
+
+                        the VaxLife Decision Engine indicates that the
+                        conditions currently evaluated are compatible
+                        with this vaccination.
+                    </p>
+
+                    <p>
+                        <span
+                            class="status-dot status-dot-not-applicable"
+                        ></span>
+
+                        <strong>Does not currently apply:</strong>
+
+                        the VaxLife Decision Engine indicates that this
+                        vaccination does not currently apply and
+                        explains why.
+                    </p>
+                </div>
+
+                <div class="reminder-general-information">
+                    <p>
+                        For vaccinations marked
+                        <strong>May apply now</strong>, you can choose a
+                        future date and save it as a personal reminder.
+                    </p>
+
+                    <p>
+                        Saved reminders remain available in VaxLife for
+                        later consultation. VaxLife does not currently
+                        send reminder emails or automatic notifications.
+                    </p>
+                </div>
+
+                <div class="table-scroll">
+                    <table
+                        class="
+                            vaccination-table
+                            calendar-classification-table
+                        "
+                    >
+                        <thead>
+                            <tr>
+                                <th scope="col">Vaccine or immunisation</th>
+                                <th scope="col">Dose</th>
+                                <th scope="col">Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for rule in complete_calendar %}
+                                <tr class="calendar-vaccine-row
+                    palette-{{ rule.calendar_palette }}
+                    {% if rule.calendar_group_first %}calendar-group-first{% endif %}
+                    {% if rule.calendar_group_last %}calendar-group-last{% endif %}">
+                                    <td>
+                                        <a
+                                            class="vaccine-evidence-link"
+                                            href="{{ url_for(
+                                                'vaccine_safety_risks',
+                                                vaccine_id=rule.vaccine_id,
+                                                clinical_profile_id=profile.clinical_profile_id
+                                            ) }}"
+                                            aria-label="View the Evidence Fingerprint for {{ rule.vaccine_name }}"
+                                        >
+                                            <strong>
+                                                {{ rule.short_name }}
+                                            </strong>
+
+                                            <span class="table-secondary-text">
+                                                {{ rule.vaccine_name }}
+                                            </span>
+
+                                            <span class="vaccine-evidence-link-label">
+                                                Evidence Fingerprint ↗
+                                            </span>
+                                        </a>
+
+                                        {% for note in rule.display_notes %}
+                                            <span class="condition-note">
+                                                {{ note }}
+                                            </span>
+                                        {% endfor %}
+                                    </td>
+
+                                    <td>
+                                        {{ rule.dose_label }}
+
+                                        {% if rule.interval_text %}
+                                            <span class="dose-note">
+                                                {% if
+                                                    rule.short_name == "PPSV23"
+                                                    and rule.dose_label == "Dose 1"
+                                                %}
+                                                    Minimum interval: 56 days
+                                                    after PCV Dose 1
+                                                {% elif
+                                                    rule.short_name == "PPSV23"
+                                                    and rule.dose_label == "Dose 2"
+                                                %}
+                                                    Minimum interval: 1825 days
+                                                    after PPSV23 Dose 1
+                                                {% else %}
+                                                    {{ rule.interval_text }}
+                                                {% endif %}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if rule.display_status == "Recorded" %}
+                                            <span class="status-label status-recorded">
+                                                <span
+                                                    class="status-dot status-dot-recorded"
+                                                ></span>
+
+                                                Recorded
+                                            </span>
+
+                                            <span class="status-explanation">
+                                                This vaccination and dose
+                                                are already recorded in
+                                                your VaxLife vaccination
+                                                history.
+                                            </span>
+
+                                        {% elif rule.display_status == "May apply now" %}
+                                            <span class="status-label status-may-apply">
+                                                <span
+                                                    class="status-dot status-dot-may-apply"
+                                                ></span>
+
+                                                May apply now
+                                            </span>
+
+                                            <span class="status-explanation">
+                                                The conditions currently
+                                                evaluated by the VaxLife
+                                                Decision Engine are
+                                                compatible with this
+                                                vaccination.
+                                            </span>
+
+                                            {% if rule.show_reminder_action %}
+                                                <div class="reminder-area">
+                                                    {% if rule.reminder %}
+                                                        {% if rule.reminder.date_reached %}
+                                                            <p class="reminder-state reminder-reached">
+                                                                Reminder date reached:
+
+                                                                <strong>
+                                                                    {{ rule.reminder.reminder_date_text }}
+                                                                </strong>
+                                                            </p>
+                                                        {% else %}
+                                                            <p class="reminder-state reminder-scheduled">
+                                                                Reminder saved for
+
+                                                                <strong>
+                                                                    {{ rule.reminder.reminder_date_text }}
+                                                                </strong>
+                                                            </p>
+                                                        {% endif %}
+                                                    {% endif %}
+
+                                                    <details class="reminder-details">
+                                                        <summary>
+                                                            {% if rule.reminder %}
+                                                                {% if rule.reminder.date_reached %}
+                                                                    Set a new reminder date
+                                                                {% else %}
+                                                                    Change reminder date
+                                                                {% endif %}
+                                                            {% else %}
+                                                                Save reminder date
+                                                            {% endif %}
+                                                        </summary>
+
+                                                        <div class="reminder-form-content">
+                                                            <h3>
+                                                                Save a reminder for
+                                                                {{ rule.short_name }}
+                                                            </h3>
+
+                                                            <p>
+                                                                Choose a future date to
+                                                                associate with this vaccination.
+                                                                You will be able to consult the
+                                                                saved date later in VaxLife.
+                                                            </p>
+
+                                                            <p>
+                                                                This reminder is stored for
+                                                                reference only. VaxLife does not
+                                                                currently send emails or automatic
+                                                                notifications.
+                                                            </p>
+
+                                                            {#
+                                                                PSEUDOCODE — REUSABILITY
+                                                                PRINCIPLE PROPOSED BY PELAYO
+
+                                                                REUSE one reminder form.
+
+                                                                IF the component is rendered
+                                                                after recording a vaccination:
+                                                                    include vaccination.id
+                                                                    as record_id.
+
+                                                                ELSE:
+                                                                    build the normal calendar
+                                                                    reminder destination using
+                                                                    only profile.id.
+
+                                                                DO NOT:
+                                                                    duplicate the calendar;
+                                                                    invent a vaccination object;
+                                                                    create page-specific forms.
+                                                            #}
+
+                                                            <form
+                                                                action="{%
+                                                                    if vaccination is defined
+                                                                %}{{ url_for(
+                                                                    'save_vaccination_reminder',
+                                                                    profile_id=profile.id,
+                                                                    record_id=vaccination.id
+                                                                ) }}{%
+                                                                    else
+                                                                %}{{ url_for(
+                                                                    'save_vaccination_reminder',
+                                                                    profile_id=profile.id
+                                                                ) }}{%
+                                                                    endif
+                                                                %}"
+                                                                method="post"
+                                                            >
+                                                                <input
+                                                                    name="vaccine_id"
+                                                                    type="hidden"
+                                                                    value="{{ rule.vaccine_id }}"
+                                                                >
+
+                                                                <input
+                                                                    name="dose_label"
+                                                                    type="hidden"
+                                                                    value="{{ rule.dose_label }}"
+                                                                >
+
+                                                                {#
+                                                                    PSEUDOCODE
+
+                                                                    USE the available rule
+                                                                    identifier.
+
+                                                                    IF rule.rule_id exists:
+                                                                        use rule.rule_id.
+                                                                    ELSE:
+                                                                        use rule.id.
+
+                                                                    This preserves unique,
+                                                                    reusable form identifiers
+                                                                    in both rendering contexts.
+                                                                #}
+
+                                                                {% set reminder_rule_id =
+                                                                    rule.rule_id
+                                                                    if rule.rule_id is defined
+                                                                    else rule.id
+                                                                %}
+
+                                                                <label
+                                                                    for="calendar-reminder-date-{{ reminder_rule_id }}"
+                                                                >
+                                                                    Reminder date
+                                                                </label>
+
+                                                                <input
+                                                                    id="calendar-reminder-date-{{ reminder_rule_id }}"
+                                                                    name="reminder_date"
+                                                                    type="date"
+                                                                    required
+                                                                >
+
+                                                                <button
+                                                                    class="button button-primary"
+                                                                    type="submit"
+                                                                >
+                                                                    Save reminder
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </details>
+                                                </div>
+                                            {% endif %}
+
+                                        {% else %}
+                                            <span
+                                                class="
+                                                    status-label
+                                                    status-not-applicable
+                                                "
+                                            >
+                                                <span
+                                                    class="
+                                                        status-dot
+                                                        status-dot-not-applicable
+                                                    "
+                                                ></span>
+
+                                                Does not currently apply
+                                            </span>
+
+                                            {% if rule.status_explanation %}
+                                                <span class="status-explanation">
+                                                    {{ rule.status_explanation }}
+                                                </span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            

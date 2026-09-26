@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Vaccination Calendars | VaxLife</title>
+    </head>
+
+    <body class="calendars-page">
+        <header class="calendars-hero">
+            <a
+                class="calendars-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <span class="vaxlife-brand-lockup">
+                        <img
+                            class="vaxlife-brand-compass"
+                            src="{{ url_for(
+                                'static',
+                                filename='image/vaxlife-compass.svg'
+                            ) }}"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+                        <span
+                            class="vaxlife-brand-wordmark"
+                            aria-hidden="true"
+                        >
+                            <span class="vaxlife-brand-vax">Vax</span><span
+                                class="vaxlife-brand-life"
+                            >Life</span>
+                        </span>
+                    </span>
+            </a>
+
+            <div class="calendars-title-row">
+                <span
+                    class="calendars-title-icon"
+                    aria-hidden="true"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <rect
+                            x="3" y="5"
+                            width="18" height="16"
+                            rx="2"
+                        ></rect>
+                        <path d="M8 3v4"></path>
+                        <path d="M16 3v4"></path>
+                        <path d="M3 11h18"></path>
+                    </svg>
+                </span>
+
+                <div>
+                    <p class="calendars-eyebrow">
+                        Public clinical reference
+                    </p>
+
+                    <h1>Vaccination Calendars</h1>
+                </div>
+            </div>
+
+            <p class="calendars-introduction">
+                Explore the public vaccination calendars supported by
+                VaxLife. Each calendar brings together the vaccinations,
+                immunisations and recommendations relevant to a
+                specific clinical profile.
+            </p>
+        </header>
+
+        <main>
+            {% if error %}
+                <p class="form-error">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <section
+                class="calendars-selector-card"
+                aria-labelledby="calendar-selector-heading"
+            >
+                <div class="calendars-selector-copy">
+                    <span
+                        class="calendars-selector-icon"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="3"></circle>
+                            <path
+                                d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1"
+                            ></path>
+                            <path d="M16 8h5"></path>
+                            <path d="M18.5 5.5v5"></path>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <p class="calendars-eyebrow">
+                            Supported profiles
+                        </p>
+
+                        <h2 id="calendar-selector-heading">
+                            Choose a clinical profile
+                        </h2>
+
+                        <p>
+                            Select a supported profile to open its
+                            public vaccination calendar.
+                        </p>
+                    </div>
+                </div>
+
+            <form
+                class="calendars-selector-form"
+                action="/vaccination-calendars"
+                method="get"
+            >
+                <div class="form-group">
+                    <label for="clinical_profile_id">
+                        Clinical profile
+                    </label>
+
+                    <select
+                        id="clinical_profile_id"
+                        name="clinical_profile_id"
+                        required
+                    >
+                        <option value="">
+                            Select a clinical profile
+                        </option>
+
+                        {% for clinical_profile in clinical_profiles %}
+                            <option
+                                value="{{ clinical_profile.id }}"
+                                {% if selected_profile
+                                    and selected_profile.id
+                                    == clinical_profile.id %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ clinical_profile.profile_category }}
+                            </option>
+                        {% endfor %}
+
+                        <option disabled>
+                            Adult with Cancer — Coming soon
+                        </option>
+
+                        <option disabled>
+                            Travel Medicine — Coming soon
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    class="button button-primary"
+                    type="submit"
+                >
+                    View calendar
+                </button>
+            </form>
+            </section>
+
+            {% if selected_profile %}
+                <div
+                    class="
+                        vaccination-result-section
+                        calendar-section
+                        public-calendar-result
+                    "
+                >
+                    <h2 class="public-calendar-title">
+                        {{ selected_profile.profile_category }}
+                        Vaccination Calendar
+                    </h2>
+
+                    {% if selected_profile.id == 2 %}
+                        <p>
+                            This calendar presents the age-based and
+                            selected risk-based vaccination
+                            recommendations represented by VaxLife for
+                            healthy adults.
+                        </p>
+
+                        <p>
+                            Recommendations vary according to age and
+                            the limited risk information supported by
+                            this educational version of VaxLife.
+                        </p>
+                    {% else %}
+                        <p>
+                            This calendar shows the vaccinations included
+                            for this clinical profile and the conditions
+                            under which they may apply.
+                        </p>
+
+                        <p>
+                            It provides a reference for understanding the
+                            vaccination recommendations associated with
+                            the profile.
+                        </p>
+                    {% endif %}
+
+                    <p>
+                        <strong>
+                            Being included in the calendar does not
+                            mean that a vaccination is currently due
+                            or appropriate for every person.
+                        </strong>
+                    </p>
+
+                    {% if selected_profile.id == 3 %}
+                        <div
+                            class="section-explanation"
+                            aria-label="How the Adult Living with HIV calendar works"
+                        >
+                            <p>
+                                <strong>How this calendar works:</strong>
+                                The Adult Living with HIV calendar does
+                                not repeat the routine childhood
+                                vaccination schedule. It includes
+                                vaccinations that remain specifically
+                                relevant in adulthood because of HIV,
+                                immune status, age, susceptibility,
+                                incomplete vaccination or previous
+                                protection, or other defined risk factors.
+                            </p>
+
+                            <p>
+                                This public calendar is an educational
+                                reference and does not evaluate an
+                                individual's previous vaccination
+                                history. An entry appears here only when
+                                VaxLife has a specific recommendation rule
+                                for the Adult Living with HIV profile.
+                            </p>
+                        </div>
+                    {% endif %}
+
+                    {% if selected_profile.id == 2 %}
+                        <div
+                            class="section-explanation"
+                            aria-label="Scope of the Healthy Adult calendar"
+                        >
+                            <p>
+                                <strong>Scope of this calendar:</strong>
+                                VaxLife currently represents selected
+                                age-based and sexual-risk-based adult
+                                recommendations. It does not yet
+                                represent every medical, occupational,
+                                travel or exposure-related indication.
+                            </p>
+                        </div>
+                    {% endif %}
+
+                    <div class="table-scroll">
+                        <table class="vaccination-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Vaccine or immunisation</th>
+                                    <th scope="col">Dose</th>
+                                    <th scope="col">
+                                        When it may apply
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for rule in public_calendar_rules %}
+                                    <tr class="calendar-vaccine-row
+                        palette-{{ rule.calendar_palette }}
+                        {% if rule.calendar_group_first %}calendar-group-first{% endif %}
+                        {% if rule.calendar_group_last %}calendar-group-last{% endif %}">
+                                        <td>
+                                            <a
+                                                class="vaccine-evidence-link"
+                                                href="{{ url_for(
+                                                    'vaccine_safety_risks',
+                                                    vaccine_id=rule.vaccine_id,
+                                                    clinical_profile_id=selected_profile.id
+                                                ) }}"
+                                                aria-label="View the Evidence Fingerprint for {{ rule.vaccine_name }}"
+                                            >
+                                                <strong>
+                                                    {{ rule.short_name }}
+                                                </strong>
+
+                                                <span class="table-secondary-text">
+                                                    {{ rule.vaccine_name }}
+                                                </span>
+
+                                                <span class="vaccine-evidence-link-label">
+                                                    Evidence Fingerprint ↗
+                                                </span>
+                                            </a>
+
+                                            {% if
+                                                selected_profile.id == 1
+                                                and rule.calendar_group_first
+                                                and rule.short_name in ["Rotarix", "RotaTeq"]
+                                            %}
+                                                <div
+                                                    class="calendar-vaccine-note calendar-vaccine-note-alternative"
+                                                >
+                                                    <strong>
+                                                        Alternative rotavirus schedule
+                                                    </strong>
+
+                                                    <span>
+                                                        Rotarix and RotaTeq are
+                                                        alternatives. Complete one
+                                                        product schedule; do not
+                                                        combine them.
+                                                    </span>
+                                                </div>
+                                            {% elif
+                                                selected_profile.id == 1
+                                                and rule.calendar_group_first
+                                                and rule.short_name == "HPV"
+                                            %}
+                                                <div class="calendar-vaccine-note">
+                                                    <strong>
+                                                        HPV vaccination
+                                                    </strong>
+
+                                                    <span>
+                                                        One routine dose at 12 years.
+                                                        Previously unvaccinated
+                                                        adolescents can receive one
+                                                        catch-up dose from 13 to
+                                                        18 years inclusive.
+                                                    </span>
+                                                </div>
+                                            {% elif
+                                                selected_profile.id == 2
+                                                and rule.calendar_group_first
+                                                and rule.short_name == "HPV"
+                                            %}
+                                                <div class="calendar-vaccine-note">
+                                                    <strong>
+                                                        HPV schedules
+                                                    </strong>
+
+                                                    <span>
+                                                        For previously unvaccinated
+                                                        adults with the defined
+                                                        sexual-risk indication:
+                                                        one dose from 19 to 25 years,
+                                                        or two doses at least six
+                                                        months apart from 26 to
+                                                        45 years.
+                                                    </span>
+                                                </div>
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.calendar_group_first
+                                                and rule.short_name == "HPV"
+                                            %}
+                                                <div class="calendar-vaccine-note">
+                                                    <strong>
+                                                        HPV schedule for adults
+                                                        living with HIV
+                                                    </strong>
+
+                                                    <span>
+                                                        For previously unvaccinated
+                                                        adults through 45 years of
+                                                        age: three doses at months
+                                                        0, 1–2 and 6, regardless of
+                                                        age at initiation.
+                                                    </span>
+                                                </div>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if
+                                                selected_profile.id == 3
+                                                and rule.short_name == "Td"
+                                            %}
+                                                Age-based booster
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.short_name == "PCV"
+                                            %}
+                                                Conjugate dose
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.short_name == "PPSV23"
+                                                and rule.dose_label == "Dose 1"
+                                            %}
+                                                Dose 1
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.short_name == "PPSV23"
+                                                and rule.dose_label == "Dose 2"
+                                            %}
+                                                Dose 2
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.short_name == "COVID-19"
+                                                and rule.dose_label == "Seasonal dose - age"
+                                            %}
+                                                Seasonal dose — age-based
+                                            {% elif
+                                                selected_profile.id == 3
+                                                and rule.short_name == "COVID-19"
+                                                and rule.dose_label == "Seasonal dose - low CD4"
+                                            %}
+                                                Seasonal dose — low CD4
+                                            {% elif
+                                                selected_profile.id == 2
+                                                and rule.short_name == "HPV"
+                                                and rule.dose_label == "Dose 1"
+                                                and rule.minimum_age_months == 228
+                                            %}
+                                                Single dose
+                                            {% elif
+                                                selected_profile.id == 2
+                                                and rule.short_name == "HPV"
+                                                and rule.dose_label == "Dose 1"
+                                                and rule.minimum_age_months == 312
+                                            %}
+                                                Dose 1 of 2
+                                            {% elif
+                                                selected_profile.id == 2
+                                                and rule.short_name == "HPV"
+                                                and rule.dose_label == "Dose 2"
+                                                and rule.minimum_age_months == 312
+                                            %}
+                                                Dose 2 of 2
+                                            {% else %}
+                                                {{ rule.dose_label }}
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <ul>
+                                                {% if
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "PCV"
+                                                %}
+                                                    <li>
+                                                        First step of the sequential
+                                                        pneumococcal schedule
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "PPSV23"
+                                                    and rule.dose_label == "Dose 1"
+                                                %}
+                                                    <li>
+                                                        Recommended interval after
+                                                        PCV: 12 months
+                                                    </li>
+                                                    <li>
+                                                        Minimum interval after
+                                                        PCV: 8 weeks
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "PPSV23"
+                                                    and rule.dose_label == "Dose 2"
+                                                %}
+                                                    <li>
+                                                        Interval after PPSV23
+                                                        Dose 1: 5 years
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HepB"
+                                                    and rule.dose_label == "Dose 1"
+                                                %}
+                                                    <li>
+                                                        Schedule month 0
+                                                    </li>
+                                                    <li>
+                                                        Start of the three-dose
+                                                        schedule
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HepB"
+                                                    and rule.dose_label == "Dose 2"
+                                                %}
+                                                    <li>
+                                                        Schedule month 1
+                                                    </li>
+                                                    <li>
+                                                        1 month after Dose 1
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HepB"
+                                                    and rule.dose_label == "Dose 3"
+                                                %}
+                                                    <li>
+                                                        Schedule month 6
+                                                    </li>
+                                                    <li>
+                                                        5 months after Dose 2
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HPV"
+                                                    and rule.dose_label == "Dose 1"
+                                                %}
+                                                    <li>
+                                                        Schedule month 0
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HPV"
+                                                    and rule.dose_label == "Dose 2"
+                                                %}
+                                                    <li>
+                                                        Schedule month 1–2
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "HPV"
+                                                    and rule.dose_label == "Dose 3"
+                                                %}
+                                                    <li>
+                                                        Schedule month 6
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "MenACWY"
+                                                    and rule.dose_label == "Dose 1"
+                                                %}
+                                                    <li>
+                                                        Start of the two-dose
+                                                        primary series
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "MenACWY"
+                                                    and rule.dose_label == "Dose 2"
+                                                %}
+                                                    <li>
+                                                        At least 8 weeks after
+                                                        Dose 1
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "MenACWY"
+                                                    and rule.dose_label == "Booster"
+                                                %}
+                                                    <li>
+                                                        Booster every 5 years
+                                                        throughout life
+                                                    </li>
+                                                {% elif
+                                                    selected_profile.id == 3
+                                                    and rule.short_name == "Td"
+                                                %}
+                                                    <li>
+                                                        Around 65 years of age
+                                                    </li>
+                                                    <li>
+                                                        For adults who completed
+                                                        five previous
+                                                        tetanus-containing doses
+                                                    </li>
+                                                {% else %}
+                                                    {% for condition
+                                                        in rule.display_conditions %}
+                                                        <li>
+                                                            {% if
+                                                                selected_profile.id == 3
+                                                                and condition == "No additional conditions specified"
+                                                            %}
+                                                                Recommended for this clinical profile
+                                                            {% elif
+                                                                selected_profile.id == 3
+                                                                and condition == "Requires the low-CD4 condition"
+                                                            %}
+                                                                Applies when the defined low-CD4
+                                                                criterion is met
+                                                            {% elif
+                                                                selected_profile.id == 2
+                                                                and condition == "Requires the sexual-risk condition"
+                                                            %}
+                                                                Requires a defined sexual-risk indication
+                                                            {% else %}
+                                                                {{ condition }}
+                                                            {% endif %}
+                                                        </li>
+                                                    {% endfor %}
+                                                {% endif %}
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+
+            <aside
+                class="calendars-personal-banner"
+                aria-labelledby="personal-calendar-heading"
+            >
+                <span
+                    class="calendars-personal-icon"
+                    aria-hidden="true"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v10"></path>
+                        <path d="M7 12h10"></path>
+                    </svg>
+                </span>
+
+                <div class="calendars-personal-copy">
+                    <p class="calendars-eyebrow">
+                        Personal guidance
+                    </p>
+
+                    <h2 id="personal-calendar-heading">
+                        Want to see how these vaccinations may apply
+                        to you personally?
+                    </h2>
+
+                    <p>
+                        Create an account or log in to use the VaxLife
+                        Decision Engine, check individual vaccinations
+                        and keep your personal vaccination record up
+                        to date.
+                    </p>
+                </div>
+
+                <div class="calendars-personal-actions">
+                    <a
+                        class="button button-primary"
+                        href="{{ url_for('register') }}"
+                    >
+                        Create account
+                    </a>
+
+                    <a href="{{ url_for('login') }}">
+                        Log in
+                    </a>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="calendars-footer">
+            <div class="calendars-footer-inner">
+                <a
+                    class="calendars-footer-home"
+                    href="{{ url_for('index') }}"
+                    aria-label="Return to VaxLife Home"
+                >
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                    <span aria-hidden="true">←</span>
+                    <span>Return to Home</span>
+                </a>
+
+                <div class="calendars-footer-grid">
+                    <div>
+                        <p class="calendars-footer-title">
+                            Educational reference
+                        </p>
+
+                        <p>
+                            These public calendars are not personalised
+                            to an individual's age, health information
+                            or vaccination history. Personal
+                            applicability is evaluated separately by
+                            the VaxLife Decision Engine.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="calendars-footer-title">
+                            VaxLife — CS50x Final Project
+                        </p>
+
+                        <p>
+                            VaxLife is an educational project and is not
+                            intended for clinical use or as a substitute
+                            for advice from a qualified healthcare
+                            professional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </body>
+</html>

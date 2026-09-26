@@ -1,0 +1,30 @@
+{#
+    SHARED ACTION NAVIGATION
+
+    REUSABILITY PRINCIPLE PROPOSED BY PELAYO:
+
+        Repeated return and continuation actions must use one shared
+        component instead of being rebuilt in every template.
+
+    INPUT:
+        app_navigation_actions
+
+    FOR each action:
+        render its label and destination;
+        apply primary, secondary or neutral appearance;
+        preserve one accessible navigation structure.
+#}
+
+<nav
+    class="result-navigation shared-action-navigation"
+    aria-label="Page actions"
+>
+    {% for action in app_navigation_actions %}
+        <a
+            class="shared-action shared-action-{{ action.style }}"
+            href="{{ action.href }}"
+        >
+            {{ action.label }}
+        </a>
+    {% endfor %}
+</nav>

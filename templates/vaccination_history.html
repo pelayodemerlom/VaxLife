@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=shared-calendar-1"
+            rel="stylesheet"
+        >
+
+        <title>Vaccination History | VaxLife</title>
+    </head>
+
+    <body class="vaccination-history-page">
+        {% set app_header_extra_class = "history-topbar" %}
+        {% include "partials/_app_header.html" %}
+
+        <header class="history-hero">
+
+            <h2>Your recorded vaccination history</h2>
+
+            <p class="profile-identity">
+                <span class="profile-name">
+                    {{ profile.name }}
+                </span>
+
+                <span aria-hidden="true"> — </span>
+
+                <span class="profile-category">
+                    {{ profile.profile_category }}
+                </span>
+            </p>
+
+            <p>
+                Review the vaccinations explicitly recorded in VaxLife
+                for this profile.
+            </p>
+        </header>
+
+        <main>
+            <section
+                class="
+                    vaccination-result-section
+                    recorded-history-section
+                "
+            >
+                <h2>Vaccinations recorded in VaxLife</h2>
+
+                <div class="section-explanation">
+                    <p>
+                        Every entry on this page has been explicitly
+                        added to this profile's personal vaccination
+                        record.
+                    </p>
+
+                    <p>
+                        This history contains stored records only. It
+                        does not indicate whether another vaccination
+                        currently applies.
+                    </p>
+                </div>
+
+                {% if recorded_history %}
+                    <div class="table-scroll">
+                        <table class="vaccination-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Vaccine</th>
+                                    <th scope="col">Dose</th>
+                                    <th scope="col">
+                                        Date administered
+                                    </th>
+                                    <th scope="col">Notes</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for record in recorded_history %}
+                                    <tr>
+                                        <td>
+                                            <a
+                                                class="vaccine-evidence-link"
+                                                href="{{ url_for(
+                                                    'vaccine_safety_risks',
+                                                    vaccine_id=record.vaccine_id,
+                                                    clinical_profile_id=profile.clinical_profile_id
+                                                ) }}"
+                                                aria-label="View the Evidence Fingerprint for {{ record.vaccine_name }}"
+                                            >
+                                                <strong>
+                                                    {{ record.short_name }}
+                                                </strong>
+
+                                                <span class="table-secondary-text">
+                                                    {{ record.vaccine_name }}
+                                                </span>
+
+                                                <span class="vaccine-evidence-link-label">
+                                                    Evidence Fingerprint ↗
+                                                </span>
+                                            </a>
+                                        </td>
+
+                                        <td>
+                                            {{ record.dose_label }}
+                                        </td>
+
+                                        <td>
+                                            {{ record.date_administered }}
+                                        </td>
+
+                                        <td>
+                                            {% if record.notes %}
+                                                {{ record.notes }}
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <form
+                                                method="post"
+                                                action="{{ url_for(
+                                                    'delete_vaccination_record',
+                                                    profile_id=profile.id,
+                                                    record_id=record.id
+                                                ) }}"
+                                                onsubmit="return confirm(
+                                                    'Delete this vaccination record? The vaccination calendar will be recalculated from the remaining history.'
+                                                );"
+                                            >
+                                                <button
+                                                    class="
+                                                        button
+                                                        button-secondary
+                                                    "
+                                                    type="submit"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="notes-disclaimer">
+                        Notes are personal information provided by the
+                        user and are not clinically verified by VaxLife.
+                    </p>
+
+                {% else %}
+                    <div class="empty-context-message">
+                        <p>
+                            No vaccinations have been recorded for this
+                            profile yet.
+                        </p>
+
+                        <a
+                            class="button button-primary"
+                            href="{{ url_for(
+                                'record_vaccination',
+                                profile_id=profile.id
+                            ) }}"
+                        >
+                            Record the first vaccination
+                        </a>
+                    </div>
+                {% endif %}
+            </section>
+
+            {% set app_navigation_actions = [
+    {
+        "label": "Record another vaccination",
+        "href": url_for(
+            "record_vaccination",
+            profile_id=profile.id
+        ),
+        "style": "primary"
+    },
+    {
+        "label": "Return to Personal Vaccination Record",
+        "href": url_for(
+            "personal_vaccination_record",
+            profile_id=profile.id
+        ),
+        "style": "secondary"
+    },
+    {
+        "label": "Return to account",
+        "href": url_for("account"),
+        "style": "neutral"
+    }
+] %}
+            {% include "partials/_action_navigation.html" %}
+        </main>
+
+        {% set app_footer_extra_class = "history-footer" %}
+        {% include "partials/_app_footer.html" %}
+
+    </body>
+</html>

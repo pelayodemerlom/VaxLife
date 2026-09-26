@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Load the shared visual styles for VaxLife. -->
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=home-hierarchy-20260913"
+            rel="stylesheet"
+        >
+
+        <title>VaxLife</title>
+    </head>
+
+    <body class="home-page">
+        {% if demo_mode %}
+            <aside class="demo-notice demo-notice-home" role="note">
+                <div>
+                    <strong>Public demonstration environment</strong>
+                    <span>
+                        Use fictional information only. Demo profiles and
+                        records are removed when you end the demo or within
+                        12 hours.
+                    </span>
+                </div>
+
+                <form action="{{ url_for('start_demo') }}" method="post">
+                    <button class="button demo-notice-button" type="submit">
+                        Try VaxLife
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </aside>
+        {% endif %}
+
+        <!--
+            Present the VaxLife brand, its approved value proposition
+            and the supporting explanation of the product.
+        -->
+        <header>
+            <h1 class="home-logo-heading">
+                <a
+                    class="home-logo-link"
+                    href="{{ url_for('index') }}"
+                    aria-label="VaxLife Home"
+                >
+                    <span class="vaxlife-brand-lockup">
+                        <img
+                            class="vaxlife-brand-compass"
+                            src="{{ url_for(
+                                'static',
+                                filename='image/vaxlife-compass.svg'
+                            ) }}"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+                        <span
+                            class="vaxlife-brand-wordmark"
+                            aria-hidden="true"
+                        >
+                            <span class="vaxlife-brand-vax">Vax</span><span
+                                class="vaxlife-brand-life"
+                            >Life</span>
+                        </span>
+                    </span>
+                </a>
+            </h1>
+
+            <h2>
+                A decision-support engine for lifelong immunization that
+                transforms official clinical knowledge and vaccination history
+                into understandable, transparent and actionable guidance,
+                helping people make informed preventive healthcare decisions.
+            </h2>
+
+            <p>
+                VaxLife transforms vaccination history into clear, explainable
+                and actionable immunization guidance, even when real-life
+                vaccination schedules have been delayed or interrupted.
+            </p>
+        </header>
+
+        <main>
+            <h2>Explore VaxLife</h2>
+
+            <!--
+                Pelayo defined the final Home hierarchy:
+
+                1. VaxLife Decision Engine.
+                2. VaxLife Evidence Engine.
+                3. Vaccination Calendars.
+                4. FAQ.
+                5. About.
+
+                The two engines share the principal upper row.
+                The three supporting areas share the lower row.
+            -->
+            <section class="home-grid">
+                <!-- Principal VaxLife Decision Engine. -->
+                <article class="engine-card decision-engine-card">
+                    <a
+                        class="engine-card-link"
+                        href="{{ url_for('vaccination_record_access') }}"
+                    >
+                        <svg
+                            class="card-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 3v18"></path>
+                            <path d="M3 12h18"></path>
+                            <circle cx="12" cy="12" r="9"></circle>
+                        </svg>
+
+                        <h3>VaxLife Decision Engine</h3>
+
+                        <p>
+                            Use the VaxLife Decision Engine to understand which
+                            vaccinations may apply to you and keep your personal
+                            vaccination record up to date.
+                        </p>
+
+                        <p class="engine-capability">
+                            <strong>Check a vaccination:</strong>
+                            explore a specific vaccination and see whether
+                            it applies to your circumstances.
+                        </p>
+
+                        <p class="engine-capability">
+                            <strong>Record a vaccination:</strong>
+                            add a vaccination to your personal record after
+                            checking that it is appropriate for your
+                            circumstances.
+                        </p>
+                    </a>
+                </article>
+
+                <!-- Principal VaxLife Evidence Engine. -->
+                <article class="engine-card evidence-engine-card">
+                    <a
+                        class="engine-card-link"
+                        href="{{ url_for('safety_risks') }}"
+                    >
+                        <svg
+                            class="card-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                            ></path>
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>
+
+                        <h3>VaxLife Evidence Engine</h3>
+
+                        <p>
+                            Vaccination decisions deserve more than a list of
+                            facts.
+                        </p>
+
+                        <p class="engine-capability">
+                            <strong>Evidence Fingerprint:</strong>
+                            The VaxLife Evidence Engine brings together
+                            carefully curated evidence on disease burden,
+                            protection, durability, safety and adverse events,
+                            helping you understand what the evidence means
+                            before making an informed decision.
+                        </p>
+                    </a>
+                </article>
+
+                <!-- Public vaccination calendars. -->
+                <article class="home-calendar-card">
+                    <svg
+                        class="card-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="16"
+                            rx="2"
+                        ></rect>
+                        <line x1="8" y1="3" x2="8" y2="7"></line>
+                        <line x1="16" y1="3" x2="16" y2="7"></line>
+                        <line x1="3" y1="11" x2="21" y2="11"></line>
+                    </svg>
+
+                    <h3>
+                        <a href="{{ url_for('vaccination_calendars') }}">
+                            Vaccination Calendars
+                        </a>
+                    </h3>
+
+                    <p>
+                        Explore complete, visual and navigable vaccination
+                        calendars for each supported clinical profile.
+                    </p>
+                </article>
+
+                <!-- Public frequently asked questions. -->
+                <article class="home-faq-card">
+                    <svg
+                        class="card-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path
+                            d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"
+                        ></path>
+                        <line x1="12" y1="17" x2="12" y2="17"></line>
+                    </svg>
+
+                    <h3>
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+                    </h3>
+
+                    <p>
+                        Find clear answers to common questions about VaxLife,
+                        vaccination guidance and how recommendations are
+                        calculated.
+                    </p>
+                </article>
+
+                <!-- Public information about VaxLife. -->
+                <article class="home-about-card">
+                    <svg
+                        class="card-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <line x1="12" y1="11" x2="12" y2="17"></line>
+                        <line x1="12" y1="7" x2="12" y2="7"></line>
+                    </svg>
+
+                    <h3>
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+                    </h3>
+
+                    <p>
+                        Discover the mission, vision and values behind VaxLife,
+                        and learn more about Pelayo.
+                    </p>
+                </article>
+            </section>
+        </main>
+
+        <!-- Explain the academic and non-clinical purpose of VaxLife. -->
+        <footer class="calendars-footer">
+            <div class="calendars-footer-inner">
+                <a
+                    class="calendars-footer-home"
+                    href="{{ url_for('index') }}"
+                    aria-label="Return to VaxLife Home"
+                >
+                    <img width="42" height="42" style="display:block;width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain;"
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                    <span aria-hidden="true">←</span>
+                    <span>Return to Home</span>
+                </a>
+
+                <div class="calendars-footer-grid">
+                    <div>
+                        <p class="calendars-footer-title">
+                            Educational reference
+                        </p>
+
+                        <p>
+                            These public calendars are not personalised
+                            to an individual's age, health information
+                            or vaccination history. Personal
+                            applicability is evaluated separately by
+                            the VaxLife Decision Engine.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="calendars-footer-title">
+                            VaxLife — CS50x Final Project
+                        </p>
+
+                        <p>
+                            VaxLife is an educational project and is not
+                            intended for clinical use or as a substitute
+                            for advice from a qualified healthcare
+                            professional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

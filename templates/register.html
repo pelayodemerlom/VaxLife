@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Register | VaxLife</title>
+    </head>
+
+    <body class="register-page">
+        <header class="register-header">
+            <a
+                class="register-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span>VaxLife</span>
+            </a>
+        </header>
+
+        <main class="register-main">
+            <section class="register-layout">
+                <div class="register-introduction">
+                    <p class="register-eyebrow">
+                        Create your VaxLife account
+                    </p>
+
+                    <h1>
+                        One account.
+                        <span>Every profile in one place.</span>
+                    </h1>
+
+                    <p class="register-lead">
+                        Create one account for yourself or your family. After
+                        registration, you will be able to add one or more
+                        vaccination profiles.
+                    </p>
+
+                    <div class="register-path">
+                        <div class="register-path-item">
+                            <span class="register-step">01</span>
+
+                            <div>
+                                <strong>Create your account</strong>
+                                <p>
+                                    Add your account name, email and password.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="register-path-item">
+                            <span class="register-step">02</span>
+
+                            <div>
+                                <strong>Add your profiles</strong>
+                                <p>
+                                    Manage your own profile or profiles for
+                                    members of your family.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="register-path-item">
+                            <span class="register-step">03</span>
+
+                            <div>
+                                <strong>Keep records organised</strong>
+                                <p>
+                                    Store vaccination history separately for
+                                    each profile.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="register-form-card">
+                    <div class="register-form-heading">
+                        <div class="register-form-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="4"></circle>
+                                <path d="M2.5 21c.6-4.2 2.8-6.5 6.5-6.5s5.9 2.3 6.5 6.5"></path>
+                                <path d="M18 6v6M15 9h6"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p>New account</p>
+                            <h2>Your account details</h2>
+                        </div>
+                    </div>
+
+                    <form
+                        class="register-form"
+                        action="/register"
+                        method="post"
+                        novalidate
+                    >
+                        {% if error %}
+                            <p class="form-error" role="alert">
+                                {{ error }}
+                            </p>
+                        {% endif %}
+
+                        <div class="register-field">
+                            <label for="account_name">
+                                Account name
+                            </label>
+
+                            <span class="register-field-help">
+                                Your name or a shared family account name
+                            </span>
+
+                            <input
+                                autocomplete="name"
+                                id="account_name"
+                                name="account_name"
+                                required
+                                type="text"
+                                value="{{ account_name or '' }}"
+                            >
+                        </div>
+
+                        <div class="register-field">
+                            <label for="email">
+                                Email
+                            </label>
+
+                            <span class="register-field-help">
+                                Used to log in to your account
+                            </span>
+
+                            <input
+                                autocomplete="email"
+                                id="email"
+                                name="email"
+                                required
+                                type="email"
+                                value="{{ email or '' }}"
+                            >
+                        </div>
+
+                        <div class="register-password-grid">
+                            <div class="register-field">
+                                <label for="password">
+                                    Password
+                                </label>
+
+                                <span class="register-field-help">
+                                    At least 8 characters
+                                </span>
+
+                                <input
+                                    autocomplete="new-password"
+                                    id="password"
+                                    minlength="8"
+                                    name="password"
+                                    required
+                                    type="password"
+                                >
+                            </div>
+
+                            <div class="register-field">
+                                <label for="confirmation">
+                                    Confirm password
+                                </label>
+
+                                <span class="register-field-help">
+                                    Enter the same password again
+                                </span>
+
+                                <input
+                                    autocomplete="new-password"
+                                    id="confirmation"
+                                    minlength="8"
+                                    name="confirmation"
+                                    required
+                                    type="password"
+                                >
+                            </div>
+                        </div>
+
+                        <button
+                            class="button button-primary register-submit"
+                            type="submit"
+                        >
+                            <span>Create account</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+
+                    <p class="register-login-link">
+                        Already have an account?
+                        <a href="{{ url_for('login') }}">Log in</a>
+                    </p>
+                </section>
+            </section>
+
+            <aside class="register-information">
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="8" cy="8" r="3.5"></circle>
+                        <circle cx="17" cy="9" r="2.5"></circle>
+                        <path d="M2.5 20c.5-3.8 2.4-5.8 5.5-5.8s5 2 5.5 5.8"></path>
+                        <path d="M14 15c3.8-.7 6.3 1.1 7 5"></path>
+                    </svg>
+
+                    <span>
+                        One account can contain multiple profiles
+                    </span>
+                </div>
+
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l7 3v5c0 4.7-2.8 8.3-7 10-4.2-1.7-7-5.3-7-10V6z"></path>
+                        <path d="M9 12l2 2 4-5"></path>
+                    </svg>
+
+                    <span>
+                        Passwords are stored as secure hashes
+                    </span>
+                </div>
+
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 3h10v4H7z"></path>
+                        <path d="M5 6h14v15H5z"></path>
+                        <path d="M8 11h8M8 15h5"></path>
+                    </svg>
+
+                    <span>
+                        Vaccination records remain separated by profile
+                    </span>
+                </div>
+            </aside>
+
+            <a
+                class="register-return"
+                href="{{ url_for('index') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span aria-hidden="true">←</span>
+                <span>Return to Home</span>
+            </a>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Log in | VaxLife</title>
+    </head>
+
+    <body class="login-page">
+        <header class="login-header">
+            <a
+                class="login-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span>VaxLife</span>
+            </a>
+        </header>
+
+        <main class="login-main">
+            <section class="login-introduction">
+                <p class="login-eyebrow">Account access</p>
+                <h1>Log in to your account</h1>
+
+                <p>
+                    Enter the email and password used when your account
+                    was created.
+                </p>
+            </section>
+
+            {% if request.args.get("registered") == "1" %}
+                <div class="registration-success" role="status">
+                    <span
+                        class="registration-success-icon"
+                        aria-hidden="true"
+                    >
+                        ✓
+                    </span>
+
+                    <div>
+                        <strong>Account created successfully</strong>
+                        <p>
+                            Your VaxLife account is ready. You can now log in
+                            with your email and password.
+                        </p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <section class="login-card">
+                <div class="login-card-heading">
+                    <div class="login-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <rect
+                                x="5"
+                                y="10"
+                                width="14"
+                                height="11"
+                                rx="2"
+                            ></rect>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            <circle cx="12" cy="15" r="1.2"></circle>
+                            <path d="M12 16.2V18"></path>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p>Existing account</p>
+                        <h2>Your login details</h2>
+                    </div>
+                </div>
+
+                <form
+                    class="login-form"
+                    action="/login"
+                    method="post"
+                    novalidate
+                >
+                    {% if error %}
+                        <p class="form-error" role="alert">
+                            {{ error }}
+                        </p>
+                    {% endif %}
+
+                    <div class="login-field">
+                        <label for="email">Email</label>
+
+                        <input
+                            autocomplete="email"
+                            id="email"
+                            name="email"
+                            required
+                            type="email"
+                            value="{{ email or '' }}"
+                        >
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Password</label>
+
+                        <input
+                            autocomplete="current-password"
+                            id="password"
+                            name="password"
+                            required
+                            type="password"
+                        >
+                    </div>
+
+                    <button
+                        class="button button-primary login-submit"
+                        type="submit"
+                    >
+                        <span>Log in</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="login-register-link">
+                    Do not have an account?
+                    <a href="{{ url_for('register') }}">Create one</a>
+                </p>
+            </section>
+
+            <a
+                class="login-return"
+                href="{{ url_for('index') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span aria-hidden="true">←</span>
+                <span>Return to Home</span>
+            </a>
+        </main>
+    </body>
+</html>

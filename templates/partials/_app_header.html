@@ -1,0 +1,19 @@
+<header
+    class="personal-record-header{% if app_header_extra_class %} {{ app_header_extra_class }}{% endif %}"
+>
+    {% set app_brand_extra_class = "personal-record-brand" %}
+    {% set app_brand_compass_extra_class = "personal-record-compass" %}
+    {% set app_brand_wordmark_extra_class = "personal-record-wordmark" %}
+    {% include "partials/_app_brand.html" %}
+
+    {% if demo_session %}
+        <span class="demo-header-pill">Temporary demo</span>
+    {% endif %}
+
+    <a
+        class="personal-record-logout"
+        href="{{ url_for('logout') }}"
+    >
+        {{ "End demo" if demo_session else "Log out" }}
+    </a>
+</header>

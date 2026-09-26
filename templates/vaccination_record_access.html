@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Personal Vaccination Record | VaxLife</title>
+    </head>
+
+    <body class="record-access-page">
+        {% if demo_mode %}
+            <aside class="demo-notice" role="note">
+                <div>
+                    <strong>Public demonstration environment</strong>
+                    <span>
+                        Use fictional information only. No email address or
+                        password is required. Demo data is removed when you
+                        end the demo or within 12 hours.
+                    </span>
+                </div>
+            </aside>
+        {% endif %}
+
+        <header class="record-access-header">
+            <a
+                class="record-access-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span>VaxLife</span>
+            </a>
+        </header>
+
+        <main class="record-access-main">
+            <section class="record-access-hero">
+                <div class="record-access-intro">
+                    <p class="record-access-eyebrow">
+                        Personal vaccination record
+                    </p>
+
+                    <h1>
+                        Keep your vaccination history
+                        <span>in one clear place.</span>
+                    </h1>
+
+                    <p class="record-access-lead">
+                        {% if demo_mode %}
+                            Start a private temporary session, create fictional
+                            profiles and test the complete VaxLife workflow.
+                        {% else %}
+                            Create an account or log in to manage vaccination
+                            records for one or more profiles.
+                        {% endif %}
+                    </p>
+
+                    <div class="record-access-note">
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 3v18M3 12h18"></path>
+                            <circle cx="12" cy="12" r="9"></circle>
+                        </svg>
+
+                        <p>
+                            Your record keeps completed vaccinations separate
+                            from future reminder dates.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="record-access-preview"
+                    aria-label="Personal vaccination record preview"
+                >
+                    <div class="record-preview-heading">
+                        <div class="record-preview-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 3h10v4H7z"></path>
+                                <path d="M5 6h14v15H5z"></path>
+                                <path d="M8 11h8M8 15h5"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Personal record</span>
+                            <strong>Clear. Private. Organised.</strong>
+                        </div>
+                    </div>
+
+                    <div class="record-preview-row record-preview-blue">
+                        <span class="record-preview-status">Recorded</span>
+                        <strong>Vaccination history</strong>
+                        <small>Stored by profile</small>
+                    </div>
+
+                    <div class="record-preview-row record-preview-teal">
+                        <span class="record-preview-status">Future date</span>
+                        <strong>Reminder selected by you</strong>
+                        <small>Email delivery is not currently active</small>
+                    </div>
+                </div>
+            </section>
+
+            {% if demo_mode %}
+                <section
+                    class="demo-access-panel"
+                    aria-labelledby="demo-access-heading"
+                >
+                    <div class="demo-access-copy">
+                        <p class="record-access-card-label">
+                            Interactive product demonstration
+                        </p>
+
+                        <h2 id="demo-access-heading">
+                            Explore VaxLife yourself
+                        </h2>
+
+                        <p>
+                            Create your own fictional profiles, run vaccination
+                            checks, record doses, save reminders and open
+                            contextual Evidence Fingerprints.
+                        </p>
+
+                        <ul>
+                            <li>No registration, email or password</li>
+                            <li>Actual VaxLife Decision and Evidence Engines</li>
+                            <li>Temporary data that can be deleted at any time</li>
+                        </ul>
+                    </div>
+
+                    <form action="{{ url_for('start_demo') }}" method="post">
+                        <button
+                            class="button button-primary demo-access-button"
+                            type="submit"
+                        >
+                            Start interactive demo
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </section>
+            {% else %}
+                <section
+                    class="record-access-options"
+                    aria-label="Account access options"
+                >
+                <article class="record-access-card record-access-card-new">
+                    <div class="record-access-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"></circle>
+                            <path d="M2.5 21c.6-4.2 2.8-6.5 6.5-6.5s5.9 2.3 6.5 6.5"></path>
+                            <path d="M18 6v6M15 9h6"></path>
+                        </svg>
+                    </div>
+
+                    <div class="record-access-card-copy">
+                        <span class="record-access-number">01</span>
+                        <p class="record-access-card-label">Start your record</p>
+                        <h2>New to VaxLife</h2>
+
+                        <p>
+                            Create an account and then add one or more profiles.
+                        </p>
+
+                        <a
+                            class="button button-primary"
+                            href="{{ url_for('register') }}"
+                        >
+                            Create an account
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="record-access-card record-access-card-login">
+                    <div class="record-access-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"></circle>
+                            <path d="M2.5 21c.6-4.2 2.8-6.5 6.5-6.5s5.9 2.3 6.5 6.5"></path>
+                            <path d="M14 12h8M19 9l3 3-3 3"></path>
+                        </svg>
+                    </div>
+
+                    <div class="record-access-card-copy">
+                        <span class="record-access-number">02</span>
+                        <p class="record-access-card-label">
+                            Continue your record
+                        </p>
+                        <h2>Existing user</h2>
+
+                        <p>
+                            Log in to view your account and select a profile.
+                        </p>
+
+                        <a
+                            class="button button-primary"
+                            href="{{ url_for('login') }}"
+                        >
+                            Log in
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+                </section>
+            {% endif %}
+
+            <section
+                class="record-access-benefits"
+                aria-label="Personal record features"
+            >
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="8" cy="8" r="3.5"></circle>
+                        <circle cx="17" cy="9" r="2.5"></circle>
+                        <path d="M2.5 20c.5-3.8 2.4-5.8 5.5-5.8s5 2 5.5 5.8"></path>
+                        <path d="M14 15c3.8-.7 6.3 1.1 7 5"></path>
+                    </svg>
+                    <span>Multiple profiles</span>
+                </div>
+
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 3h10v4H7z"></path>
+                        <path d="M5 6h14v15H5z"></path>
+                        <path d="M8 11h8M8 15h5"></path>
+                    </svg>
+                    <span>Personal record</span>
+                </div>
+
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+                        <path d="M8 2v6M16 2v6M4 10h16"></path>
+                        <path d="M8 14h3M8 17h6"></path>
+                    </svg>
+                    <span>User-chosen reminder dates</span>
+                </div>
+            </section>
+
+            <a
+                class="record-access-return"
+                href="{{ url_for('index') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span aria-hidden="true">←</span>
+                <span>Return to Home</span>
+            </a>
+        </main>
+    </body>
+</html>

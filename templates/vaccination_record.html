@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <link
+        href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+        rel="stylesheet"
+    >
+
+    <title>
+        {{ profile.name }} | Personal Vaccination Record
+    </title>
+</head>
+
+<body class="personal-record-page">
+
+{% set app_header_extra_class = "" %}
+{% include "partials/_app_header.html" %}
+
+<main class="personal-record-main">
+
+    <div class="personal-record-hero">
+        <p class="personal-record-eyebrow">
+            Personal vaccination tools
+        </p>
+
+        <h1>Personal Vaccination Record</h1>
+
+        <div class="personal-record-identity">
+            <strong>{{ profile.name }}</strong>
+            <span>{{ profile.profile_category }}</span>
+        </div>
+
+        <p class="personal-record-introduction">
+            Check which vaccinations may apply, record vaccinations,
+            review the stored history and explore the vaccination
+            calendar interpreted for this profile.
+        </p>
+    </div>
+
+    <div class="personal-record-workspace personal-record-engine">
+        <div class="personal-record-section-heading">
+            <div class="personal-record-section-icon" aria-hidden="true">
+                +
+            </div>
+
+            <div>
+                <p class="personal-record-category">
+                    Decision Engine
+                </p>
+
+                <h2>Evaluate or record a vaccination</h2>
+
+                <p>
+                    Use the VaxLife Decision Engine to check a vaccination
+                    or validate one before adding it to this profile's
+                    personal record.
+                </p>
+            </div>
+        </div>
+
+        <div class="personal-record-card-grid">
+            <div class="personal-record-card personal-record-card-check">
+                <span class="personal-record-card-number">01</span>
+
+                <h3>Check a vaccination</h3>
+
+                <p>
+                    Select a vaccination and let the VaxLife Decision
+                    Engine explain whether it may apply to this profile's
+                    circumstances today.
+                </p>
+
+                <a
+                    class="button button-primary personal-record-button"
+                    href="{{ url_for(
+                        'check_vaccination',
+                        profile_id=profile.id
+                    ) }}"
+                >
+                    Check a vaccination
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="personal-record-card personal-record-card-record">
+                <span class="personal-record-card-number">02</span>
+
+                <h3>Record a vaccination</h3>
+
+                <p>
+                    Add a vaccination received today after the VaxLife
+                    Decision Engine has checked that it applies to this
+                    profile.
+                </p>
+
+                <a
+                    class="button button-primary personal-record-button"
+                    href="{{ url_for(
+                        'record_vaccination',
+                        profile_id=profile.id
+                    ) }}"
+                >
+                    Record a vaccination
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="personal-record-workspace personal-record-tools">
+        <div class="personal-record-section-heading">
+            <div class="personal-record-section-icon" aria-hidden="true">
+                ✓
+            </div>
+
+            <div>
+                <p class="personal-record-category">
+                    Your personalised vaccination tools
+                </p>
+
+                <h2>Review this profile's vaccination information</h2>
+
+                <p>
+                    Review the information stored for this profile and
+                    open the vaccination calendar interpreted for this
+                    person by the VaxLife Decision Engine.
+                </p>
+            </div>
+        </div>
+
+        <div class="personal-record-card-grid">
+            <div class="personal-record-card personal-record-history-card">
+                <span class="personal-record-card-number">03</span>
+
+                <p class="personal-record-card-category">
+                    Personal record
+                </p>
+
+                <h3>Vaccination history</h3>
+
+                <p>
+                    See every vaccination explicitly recorded in VaxLife
+                    for this profile, including its dose, administration
+                    date, notes and Evidence Fingerprint.
+                </p>
+
+                <a
+                    class="button button-primary personal-record-button"
+                    href="{{ url_for(
+                        'vaccination_history_placeholder',
+                        profile_id=profile.id
+                    ) }}"
+                >
+                    View vaccination history
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="personal-record-card personal-record-calendar-card">
+                <span class="personal-record-card-number">04</span>
+
+                <p class="personal-record-card-category">
+                    Personalised calendar
+                </p>
+
+                <h3>Profile-adapted vaccination calendar</h3>
+
+                <p>
+                    Explore the complete vaccination calendar as
+                    interpreted for this profile. It combines the
+                    supported reference schedule with recorded
+                    vaccinations, current Decision Engine results,
+                    Evidence Fingerprints and saved reminders.
+                </p>
+
+                <a
+                    class="button button-primary personal-record-button"
+                    href="{{ url_for(
+                        'profile_vaccination_calendar_placeholder',
+                        profile_id=profile.id
+                    ) }}"
+                >
+                    View adapted calendar
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div
+        class="personal-record-delete"
+        aria-labelledby="delete-profile-heading"
+    >
+        <div class="personal-record-delete-icon" aria-hidden="true">
+            ×
+        </div>
+
+        <div class="personal-record-delete-copy">
+            <p class="personal-record-category">
+                Profile data
+            </p>
+
+            <h2 id="delete-profile-heading">
+                Delete profile
+            </h2>
+
+            <p>
+                Permanently delete this profile, its vaccination history
+                and its saved reminders. Your account and any other
+                profiles will remain available.
+            </p>
+
+            <strong>This action cannot be undone.</strong>
+        </div>
+
+        <form
+            class="personal-record-delete-form"
+            method="post"
+            action="{{ url_for(
+                'delete_profile',
+                profile_id=profile.id
+            ) }}"
+            onsubmit="return confirm(
+                'Permanently delete this profile, its vaccination history and its reminders? This action cannot be undone.'
+            );"
+        >
+            <button
+                class="personal-record-delete-button"
+                type="submit"
+            >
+                Delete profile
+            </button>
+        </form>
+    </div>
+
+    <nav
+        class="personal-record-navigation"
+        aria-label="Profile and account navigation"
+    >
+        <a
+            href="{{ url_for(
+                'profile',
+                profile_id=profile.id
+            ) }}"
+        >
+            View profile context
+        </a>
+
+        <a href="{{ url_for('account') }}">
+            Return to account
+        </a>
+    </nav>
+
+</main>
+
+{% set app_footer_extra_class = "" %}
+{% include "partials/_app_footer.html" %}
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <link
+        href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+        rel="stylesheet"
+    >
+
+    <title>Check a Vaccination | VaxLife</title>
+</head>
+
+<body class="check-vaccination-page">
+
+<header class="check-page-header">
+    <a
+        class="check-page-brand"
+        href="{{ url_for('index') }}"
+        aria-label="Go to VaxLife home"
+    >
+        <svg
+            class="check-page-brand-compass"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+        >
+            <circle cx="50" cy="50" r="31" fill="#2fa9a3"></circle>
+            <path d="M50 3 L59 39 L50 35 L41 39 Z" fill="#174c70"></path>
+            <path d="M97 50 L61 59 L65 50 L61 41 Z" fill="#174c70"></path>
+            <path d="M50 97 L41 61 L50 65 L59 61 Z" fill="#174c70"></path>
+            <path d="M3 50 L39 41 L35 50 L39 59 Z" fill="#174c70"></path>
+            <circle cx="50" cy="50" r="18" fill="#ffffff"></circle>
+            <rect x="44" y="31" width="12" height="38" rx="2" fill="#2fa9a3"></rect>
+            <rect x="31" y="44" width="38" height="12" rx="2" fill="#2fa9a3"></rect>
+        </svg>
+
+        <span class="check-page-wordmark">
+            Vax<span>Life</span>
+        </span>
+    </a>
+</header>
+
+<main class="check-page-main">
+
+    <div class="check-page-hero">
+        <p class="check-page-eyebrow">Decision Engine</p>
+
+        <h1>Check a vaccination</h1>
+
+        <div class="check-page-profile">
+            <strong>{{ profile.name }}</strong>
+            <span>{{ profile.profile_category }}</span>
+        </div>
+
+        <p class="check-page-introduction">
+            Select a vaccination and dose to see whether they may
+            currently apply to this profile.
+        </p>
+    </div>
+
+    {% if decision and decision.valid %}
+        <div
+            class="check-page-result check-page-result-approved"
+            aria-live="polite"
+        >
+            <div class="check-page-result-icon" aria-hidden="true">✓</div>
+
+            <div class="check-page-result-copy">
+                <p class="check-page-result-label">
+                    Decision Engine result
+                </p>
+
+                <h2>This vaccination may apply now</h2>
+
+                <p>
+                    The conditions currently evaluated by the VaxLife
+                    Decision Engine are compatible with this vaccination
+                    and dose.
+                </p>
+
+                <p>
+                    This result is based on the clinical profile, age,
+                    current season and structured clinical conditions
+                    stored for this profile.
+                </p>
+
+                <a
+                    class="check-page-evidence-link"
+                    href="{{ url_for(
+                        'vaccine_safety_risks',
+                        vaccine_id=form.get('vaccine_id'),
+                        clinical_profile_id=profile.clinical_profile_id
+                    ) }}"
+                >
+                    View Evidence Fingerprint
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if decision and not decision.valid %}
+        <div
+            class="check-page-result check-page-result-rejected"
+            role="alert"
+        >
+            <div class="check-page-result-icon" aria-hidden="true">!</div>
+
+            <div class="check-page-result-copy">
+                <p class="check-page-result-label">
+                    Decision Engine result
+                </p>
+
+                <h2>This vaccination does not currently apply</h2>
+
+                {% if decision.reason == "MINIMUM_AGE_NOT_REACHED" %}
+                    <p>
+                        The minimum age required by the applicable
+                        vaccination rule has not yet been reached.
+                    </p>
+
+                {% elif decision.reason == "MAXIMUM_AGE_EXCEEDED" %}
+                    <p>
+                        The maximum age for this vaccination and dose
+                        has passed.
+                    </p>
+
+                {% elif decision.reason == "OUTSIDE_SEASONAL_WINDOW" %}
+                    <p>
+                        This seasonal vaccination does not currently
+                        apply because today is outside its defined
+                        seasonal period.
+                    </p>
+
+                {% elif decision.reason == "SEXUAL_RISK_REQUIREMENT_NOT_MET" %}
+                    <p>
+                        This vaccination requires a sexual-risk
+                        condition that is not present in this profile.
+                    </p>
+
+                {% elif decision.reason == "LOW_CD4_REQUIREMENT_NOT_MET" %}
+                    <p>
+                        This vaccination requires the low-CD4 condition
+                        defined by the applicable vaccination rule.
+                    </p>
+
+                {% elif decision.reason == "NO_APPLICABLE_RULE" %}
+                    <p>
+                        This vaccine and dose are not included in the
+                        applicable rules for this clinical profile.
+                    </p>
+
+                {% else %}
+                    <p>
+                        The selected vaccination does not satisfy all
+                        applicable recommendation conditions at this
+                        time.
+                    </p>
+                {% endif %}
+
+                <a
+                    class="check-page-evidence-link"
+                    href="{{ url_for(
+                        'vaccine_safety_risks',
+                        vaccine_id=form.get('vaccine_id'),
+                        clinical_profile_id=profile.clinical_profile_id
+                    ) }}"
+                >
+                    View Evidence Fingerprint
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="check-page-error" role="alert">
+            <strong>Check the selected information</strong>
+            <span>{{ error }}</span>
+        </div>
+    {% endif %}
+
+    <div class="check-page-workspace">
+        <div class="check-page-workspace-heading">
+            <div class="check-page-workspace-icon" aria-hidden="true">
+                ?
+            </div>
+
+            <div>
+                <p class="check-page-eyebrow">
+                    Vaccination check
+                </p>
+
+                <h2>What would you like to check?</h2>
+
+                <p>
+                    First select the vaccination. The available doses
+                    will then appear automatically.
+                </p>
+            </div>
+        </div>
+
+        <form
+            class="vaccination-form check-page-form"
+            method="post"
+            action="{{ url_for(
+                'check_vaccination',
+                profile_id=profile.id
+            ) }}"
+        >
+            <div class="check-page-fields">
+                <div class="form-group check-page-vaccine-field">
+                    <label for="vaccine_id">
+                        Vaccine
+                    </label>
+
+                    <select
+                        id="vaccine_id"
+                        name="vaccine_id"
+                        required
+                    >
+                        <option value="">
+                            Select a vaccine
+                        </option>
+
+                        {% set vaccine_ids = [] %}
+
+                        {% for option in vaccination_options %}
+                            {% if option.vaccine_id not in vaccine_ids %}
+                                <option
+                                    value="{{ option.vaccine_id }}"
+                                    {% if
+                                        form.get("vaccine_id", "")
+                                        == option.vaccine_id|string
+                                    %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ option.vaccine_name }}
+                                </option>
+
+                                {% set _ = vaccine_ids.append(
+                                    option.vaccine_id
+                                ) %}
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group check-page-dose-field">
+                    <label for="dose_label">
+                        Dose
+                    </label>
+
+                    <select
+                        id="dose_label"
+                        name="dose_label"
+                        required
+                        disabled
+                    >
+                        <option value="">
+                            Select a vaccine first
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-submit check-page-submit">
+                <button
+                    class="button button-primary"
+                    type="submit"
+                >
+                    Check this vaccination
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="check-page-educational-note">
+        <div aria-hidden="true">i</div>
+
+        <p>
+            <strong>Educational guidance</strong>
+            “May apply now” is not a medical prescription. This
+            educational result does not replace advice from a qualified
+            healthcare professional.
+        </p>
+    </div>
+
+    <nav
+        class="check-page-navigation"
+        aria-label="Profile navigation"
+    >
+        <a
+            href="{{ url_for(
+                'personal_vaccination_record',
+                profile_id=profile.id
+            ) }}"
+        >
+            ← Return to Personal Vaccination Record
+        </a>
+
+        <a href="{{ url_for('account') }}">
+            Return to account
+        </a>
+    </nav>
+
+</main>
+
+<footer class="check-page-footer">
+    <div class="check-page-footer-inner">
+
+        <a
+            class="check-page-footer-home"
+            href="{{ url_for('index') }}"
+        >
+            <svg
+                class="check-page-footer-compass"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+            >
+                <circle cx="50" cy="50" r="31" fill="#2fa9a3"></circle>
+                <path d="M50 3 L59 39 L50 35 L41 39 Z" fill="#ffffff"></path>
+                <path d="M97 50 L61 59 L65 50 L61 41 Z" fill="#ffffff"></path>
+                <path d="M50 97 L41 61 L50 65 L59 61 Z" fill="#ffffff"></path>
+                <path d="M3 50 L39 41 L35 50 L39 59 Z" fill="#ffffff"></path>
+                <circle cx="50" cy="50" r="18" fill="#ffffff"></circle>
+                <rect x="44" y="31" width="12" height="38" rx="2" fill="#2fa9a3"></rect>
+                <rect x="31" y="44" width="38" height="12" rx="2" fill="#2fa9a3"></rect>
+            </svg>
+
+            <span aria-hidden="true">←</span>
+            <strong>Return to Home</strong>
+        </a>
+
+        <div class="check-page-footer-grid">
+            <div>
+                <h2>Educational reference</h2>
+
+                <p>
+                    Decision Engine results are based on the structured
+                    profile information and vaccination rules currently
+                    supported by VaxLife.
+                </p>
+            </div>
+
+            <div>
+                <h2>VaxLife — CS50x Final Project</h2>
+
+                <p>
+                    VaxLife is an educational project and is not intended
+                    for clinical use or as a substitute for advice from
+                    a qualified healthcare professional.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    const vaccinationOptions = {{ vaccination_options | tojson }};
+    const preservedDose = {{ form.get("dose_label", "") | tojson }};
+
+    const vaccineSelect = document.querySelector("#vaccine_id");
+    const doseSelect = document.querySelector("#dose_label");
+
+    function updateDoseOptions(selectedDose) {
+        const selectedVaccineId = Number(
+            vaccineSelect.value
+        );
+
+        doseSelect.innerHTML = "";
+
+        if (!selectedVaccineId) {
+            const firstOption = document.createElement(
+                "option"
+            );
+
+            firstOption.value = "";
+            firstOption.textContent =
+                "Select a vaccine first";
+
+            doseSelect.appendChild(firstOption);
+            doseSelect.disabled = true;
+
+            return;
+        }
+
+        const matchingOptions = vaccinationOptions.filter(
+            function (option) {
+                return (
+                    option.vaccine_id
+                    === selectedVaccineId
+                );
+            }
+        );
+
+        const firstOption = document.createElement("option");
+
+        firstOption.value = "";
+        firstOption.textContent = "Select a dose";
+
+        doseSelect.appendChild(firstOption);
+
+        matchingOptions.forEach(function (option) {
+            const doseOption = document.createElement(
+                "option"
+            );
+
+            doseOption.value = option.dose_label;
+            doseOption.textContent = option.dose_label;
+
+            if (option.dose_label === selectedDose) {
+                doseOption.selected = true;
+            }
+
+            doseSelect.appendChild(doseOption);
+        });
+
+        doseSelect.disabled = false;
+    }
+
+    vaccineSelect.addEventListener(
+        "change",
+        function () {
+            updateDoseOptions("");
+        }
+    );
+
+    updateDoseOptions(preservedDose);
+</script>
+
+</body>
+</html>

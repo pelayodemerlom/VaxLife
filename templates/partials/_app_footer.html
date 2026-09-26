@@ -1,0 +1,53 @@
+<footer
+    class="personal-record-footer{% if app_footer_extra_class %} {{ app_footer_extra_class }}{% endif %}"
+>
+    <div class="personal-record-footer-inner">
+
+        <a
+            class="personal-record-footer-home"
+            href="{{ url_for('index') }}"
+        >
+            <svg
+                class="personal-record-footer-compass"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+            >
+                <circle cx="50" cy="50" r="31" fill="#2fa9a3"></circle>
+                <path d="M50 3 L59 39 L50 35 L41 39 Z" fill="#ffffff"></path>
+                <path d="M97 50 L61 59 L65 50 L61 41 Z" fill="#ffffff"></path>
+                <path d="M50 97 L41 61 L50 65 L59 61 Z" fill="#ffffff"></path>
+                <path d="M3 50 L39 41 L35 50 L39 59 Z" fill="#ffffff"></path>
+                <circle cx="50" cy="50" r="18" fill="#ffffff"></circle>
+                <rect x="44" y="31" width="12" height="38" rx="2" fill="#2fa9a3"></rect>
+                <rect x="31" y="44" width="38" height="12" rx="2" fill="#2fa9a3"></rect>
+            </svg>
+
+            <span aria-hidden="true">←</span>
+            <strong>Return to Home</strong>
+        </a>
+
+        <div class="personal-record-footer-grid">
+            <div>
+                <h2>Educational reference</h2>
+
+                <p>
+                    These vaccination tools are not a substitute for
+                    advice from a qualified healthcare professional.
+                    Personal applicability is evaluated separately by
+                    the VaxLife Decision Engine.
+                </p>
+            </div>
+
+            <div>
+                <h2>VaxLife — CS50x Final Project</h2>
+
+                <p>
+                    VaxLife is an educational project and is not intended
+                    for clinical use or as a substitute for advice from
+                    a qualified healthcare professional.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</footer>

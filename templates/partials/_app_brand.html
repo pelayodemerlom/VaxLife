@@ -1,0 +1,55 @@
+{#
+    SHARED COMPONENT: VaxLife brand
+
+    RESPONSIBILITIES:
+        render the compass;
+        render the VaxLife wordmark;
+        link consistently to Home;
+        expose one accessible name;
+        accept legacy layout classes only as configuration.
+
+    DO NOT:
+        duplicate this SVG in individual pages;
+        redefine hover behaviour in page-specific CSS.
+#}
+
+<a
+    class="app-brand{% if app_brand_extra_class %} {{ app_brand_extra_class }}{% endif %}"
+    href="{{ url_for('index') }}"
+    aria-label="Go to VaxLife home"
+>
+    <svg
+        class="app-brand-compass{% if app_brand_compass_extra_class %} {{ app_brand_compass_extra_class }}{% endif %}"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+    >
+        <circle cx="50" cy="50" r="31" fill="#2fa9a3"></circle>
+        <path d="M50 3 L59 39 L50 35 L41 39 Z" fill="#174c70"></path>
+        <path d="M97 50 L61 59 L65 50 L61 41 Z" fill="#174c70"></path>
+        <path d="M50 97 L41 61 L50 65 L59 61 Z" fill="#174c70"></path>
+        <path d="M3 50 L39 41 L35 50 L39 59 Z" fill="#174c70"></path>
+        <circle cx="50" cy="50" r="18" fill="#ffffff"></circle>
+        <rect
+            x="44"
+            y="31"
+            width="12"
+            height="38"
+            rx="2"
+            fill="#2fa9a3"
+        ></rect>
+        <rect
+            x="31"
+            y="44"
+            width="38"
+            height="12"
+            rx="2"
+            fill="#2fa9a3"
+        ></rect>
+    </svg>
+
+    <span
+        class="app-brand-wordmark{% if app_brand_wordmark_extra_class %} {{ app_brand_wordmark_extra_class }}{% endif %}"
+    >
+        Vax<span>Life</span>
+    </span>
+</a>

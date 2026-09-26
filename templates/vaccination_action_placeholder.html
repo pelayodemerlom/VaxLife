@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>{{ action_title }} | VaxLife</title>
+    </head>
+
+    <body>
+        <header>
+            <h1>VaxLife</h1>
+
+            <h2>{{ action_title }}</h2>
+
+            <p>
+                {{ profile.name }} — {{ profile.profile_category }}
+            </p>
+        </header>
+
+        <main>
+            <!--
+                This protected placeholder confirms that navigation and
+                profile ownership work before its functionality is developed.
+            -->
+            <p>
+                {{ action_description }}
+            </p>
+
+            <p>
+                <a
+                    href="{{ url_for(
+                        'personal_vaccination_record',
+                        profile_id=profile.id
+                    ) }}"
+                >
+                    Return to Personal Vaccination Record
+                </a>
+            </p>
+
+            <p>
+                <a href="{{ url_for('account') }}">
+                    Return to account
+                </a>
+            </p>
+
+            <p>
+                <a href="{{ url_for('logout') }}">
+                    Log out
+                </a>
+            </p>
+        </main>
+    </body>
+</html>

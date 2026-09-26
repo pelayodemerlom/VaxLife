@@ -1,0 +1,75 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 760 220"
+    role="img"
+    aria-labelledby="vaxlife-logo-title"
+>
+    <title id="vaxlife-logo-title">
+        VaxLife Evidence Compass
+    </title>
+
+    <g transform="translate(4 2) scale(.76)">
+        <g fill="none" stroke-width="32">
+            <path
+                d="M42 116A88 88 0 0 1 116 42"
+                stroke="#0F3B5B"
+            />
+            <path
+                d="M140 42A88 88 0 0 1 214 116"
+                stroke="#2BA7A0"
+            />
+            <path
+                d="M214 140A88 88 0 0 1 140 214"
+                stroke="#0F3B5B"
+            />
+            <path
+                d="M116 214A88 88 0 0 1 42 140"
+                stroke="#2BA7A0"
+            />
+        </g>
+
+        <g
+            fill="#0F3B5B"
+            stroke="#FFFFFF"
+            stroke-linejoin="round"
+            stroke-width="5"
+        >
+            <path d="M128 10 145 76h-34z" />
+            <path d="m246 128-66 17v-34z" />
+            <path d="m128 246-17-66h34z" />
+            <path d="M10 128 76 111v34z" />
+        </g>
+
+        <circle
+            cx="128"
+            cy="128"
+            r="54"
+            fill="#FFFFFF"
+        />
+
+        <path
+            d="M113 87h30v26h26v30h-26v26h-30v-26H87v-30h26z"
+            fill="#2BA7A0"
+        />
+    </g>
+
+    <text
+        x="215"
+        y="151"
+        fill="#0F3B5B"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="120"
+        font-weight="800"
+        letter-spacing="-6"
+    >Vax</text>
+
+    <text
+        x="426"
+        y="151"
+        fill="#2BA7A0"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="120"
+        font-weight="800"
+        letter-spacing="-6"
+    >Life</text>
+</svg>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=clean-restore-subtext-only"
+            rel="stylesheet"
+        >
+
+        <title>Vaccination Calendar | VaxLife</title>
+    </head>
+
+    <body class="personalised-calendar-page">
+        {% set app_header_extra_class = "personalised-calendar-topbar" %}
+        {% include "partials/_app_header.html" %}
+        <header>
+
+            <h2>Complete vaccination calendar</h2>
+
+            <p class="profile-identity">
+                <span class="profile-name">
+                    {{ profile.name }}
+                </span>
+
+                <span aria-hidden="true"> — </span>
+
+                <span class="profile-category">
+                    {{ profile.profile_category }}
+                </span>
+            </p>
+
+            <p class="personalised-calendar-page-introduction">
+                Explore the complete functional vaccination calendar
+                for this profile. Every vaccination remains visible
+                and is interpreted using the profile information
+                currently stored in VaxLife.
+            </p>
+
+            <div class="profile-calendar-context">
+                <h3>Profile context used for this calendar</h3>
+
+                <dl>
+                    <div class="calendar-context-item">
+                        <dt>Age</dt>
+
+                        <dd>
+                            {{ calendar_context.profile_age_text }}
+                        </dd>
+                    </div>
+
+                    <div class="calendar-context-item">
+                        <dt>Sexual risk</dt>
+
+                        <dd>
+                            {{ calendar_context.sexual_risk_text }}
+                        </dd>
+                    </div>
+
+                    {% if calendar_context.cd4_text %}
+                        <div class="calendar-context-item">
+                            <dt>CD4 range</dt>
+
+                            <dd>
+                                {{ calendar_context.cd4_text }}
+                            </dd>
+                        </div>
+                    {% endif %}
+
+                    <div class="calendar-context-item">
+                        <dt>Reference date</dt>
+
+                        <dd>
+                            {{ calendar_context.reference_date_text }}
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </header>
+
+        <main>
+            {% if reminder_feedback %}
+                <section
+                    class="
+                        reminder-feedback
+                        {% if reminder_feedback.success %}
+                            reminder-feedback-success
+                        {% else %}
+                            reminder-feedback-error
+                        {% endif %}
+                    "
+                >
+                    <h2>
+                        {{ reminder_feedback.title }}
+                    </h2>
+
+                    <p>
+                        {{ reminder_feedback.message }}
+                    </p>
+
+                    {% if reminder_feedback.success %}
+                        <p>
+                            The reminder has been stored in VaxLife
+                            for future reference. No email or automatic
+                            notification will be sent.
+                        </p>
+                    {% endif %}
+                </section>
+            {% endif %}
+
+            {% include "partials/_personalised_calendar.html" %}
+
+            {% set app_navigation_actions = [
+    {
+        "label": "Record a vaccination",
+        "href": url_for(
+            "record_vaccination",
+            profile_id=profile.id
+        ),
+        "style": "primary"
+    },
+    {
+        "label": "Return to Personal Vaccination Record",
+        "href": url_for(
+            "personal_vaccination_record",
+            profile_id=profile.id
+        ),
+        "style": "secondary"
+    },
+    {
+        "label": "Return to account",
+        "href": url_for("account"),
+        "style": "neutral"
+    }
+] %}
+            {% include "partials/_action_navigation.html" %}
+        </main>
+    
+        {% set app_footer_extra_class = "personalised-calendar-footer" %}
+        {% include "partials/_app_footer.html" %}
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=shared-calendar-1"
+            rel="stylesheet"
+        >
+
+        <title>Vaccination Successfully Recorded | VaxLife</title>
+    </head>
+
+    <body class="vaccination-confirmation-page">
+        {% set app_header_extra_class = "confirmation-topbar" %}
+        {% include "partials/_app_header.html" %}
+
+        <header class="confirmation-hero">
+
+            <h2 class="success-title">
+                Vaccination successfully recorded
+            </h2>
+
+            <p class="profile-identity">
+                <span class="profile-name">
+                    {{ profile.name }}
+                </span>
+
+                <span aria-hidden="true"> — </span>
+
+                <span class="profile-category">
+                    {{ profile.profile_category }}
+                </span>
+            </p>
+
+            <div class="profile-calendar-context">
+                <h3>Profile context used for this calendar</h3>
+
+                <dl>
+                    <div class="calendar-context-item">
+                        <dt>Age</dt>
+                        <dd>{{ calendar_context.profile_age_text }}</dd>
+                    </div>
+
+                    <div class="calendar-context-item">
+                        <dt>Sexual risk</dt>
+                        <dd>{{ calendar_context.sexual_risk_text }}</dd>
+                    </div>
+
+                    {% if calendar_context.cd4_text %}
+                        <div class="calendar-context-item">
+                            <dt>CD4 range</dt>
+                            <dd>{{ calendar_context.cd4_text }}</dd>
+                        </div>
+                    {% endif %}
+
+                    <div class="calendar-context-item">
+                        <dt>Reference date</dt>
+                        <dd>{{ calendar_context.reference_date_text }}</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="confirmation-introduction">
+                <p>
+                    VaxLife brings your vaccination record and calendar
+                    together in one place. The VaxLife Decision Engine
+                    helps you understand which vaccinations may apply,
+                    explains the reasoning behind each result and lets
+                    you save reminder dates for future reference.
+                </p>
+            </div>
+        </header>
+
+        <main>
+            {% if reminder_feedback %}
+                <section
+                    class="
+                        reminder-feedback
+                        {% if reminder_feedback.success %}
+                            reminder-feedback-success
+                        {% else %}
+                            reminder-feedback-error
+                        {% endif %}
+                    "
+                >
+                    <h2>{{ reminder_feedback.title }}</h2>
+                    <p>{{ reminder_feedback.message }}</p>
+
+                    {% if reminder_feedback.success %}
+                        <p>
+                            The reminder has been stored in VaxLife for
+                            future reference. No email or automatic
+                            notification will be sent.
+                        </p>
+                    {% endif %}
+                </section>
+            {% endif %}
+
+            <section class="vaccination-result-section recorded-today-section">
+                <h2>Vaccination recorded today</h2>
+
+                <div class="section-explanation">
+                    <p>
+                        This is the vaccination you have just added to
+                        VaxLife.
+                    </p>
+
+                    <p>
+                        It now forms part of this profile's stored
+                        vaccination record.
+                    </p>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="vaccination-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Vaccine or immunisation</th>
+                                <th scope="col">Dose</th>
+                                <th scope="col">Date administered</th>
+                                <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr class="recorded-today-row">
+                                <td>
+                                    <a
+                                        class="vaccine-evidence-link"
+                                        href="{{ url_for(
+                                            'vaccine_safety_risks',
+                                            vaccine_id=vaccination.vaccine_id,
+                                            clinical_profile_id=profile.clinical_profile_id
+                                        ) }}"
+                                        aria-label="View the Evidence Fingerprint for {{ vaccination.vaccine_name }}"
+                                    >
+                                        <strong>
+                                            {{ vaccination.short_name }}
+                                        </strong>
+
+                                        <span class="table-secondary-text">
+                                            {{ vaccination.vaccine_name }}
+                                        </span>
+
+                                        <span class="vaccine-evidence-link-label">
+                                            Evidence Fingerprint ↗
+                                        </span>
+                                    </a>
+                                </td>
+
+                                <td>
+                                    {{ vaccination.dose_label }}
+                                </td>
+
+                                <td>
+                                    {{ vaccination.date_administered }}
+                                </td>
+
+                                <td>
+                                    {% if vaccination.notes %}
+                                        {{ vaccination.notes }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if vaccination.notes %}
+                    <p class="notes-disclaimer">
+                        Notes are personal information provided by the
+                        user and are not clinically verified by VaxLife.
+                    </p>
+                {% endif %}
+            </section>
+
+            <section class="vaccination-result-section recorded-history-section">
+                <h2>Your recorded VaxLife history</h2>
+
+                <div class="section-explanation">
+                    <p>
+                        This section contains every vaccination explicitly
+                        recorded in VaxLife for this profile.
+                    </p>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="vaccination-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Vaccine or immunisation</th>
+                                <th scope="col">Dose</th>
+                                <th scope="col">Date administered</th>
+                                <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for record in recorded_history %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            class="vaccine-evidence-link"
+                                            href="{{ url_for(
+                                                'vaccine_safety_risks',
+                                                vaccine_id=record.vaccine_id,
+                                                clinical_profile_id=profile.clinical_profile_id
+                                            ) }}"
+                                            aria-label="View the Evidence Fingerprint for {{ record.vaccine_name }}"
+                                        >
+                                            <strong>
+                                                {{ record.short_name }}
+                                            </strong>
+
+                                            <span class="table-secondary-text">
+                                                {{ record.vaccine_name }}
+                                            </span>
+
+                                            <span class="vaccine-evidence-link-label">
+                                                Evidence Fingerprint ↗
+                                            </span>
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ record.dose_label }}
+                                    </td>
+
+                                    <td>
+                                        {{ record.date_administered }}
+                                    </td>
+
+                                    <td>
+                                        {% if record.notes %}
+                                            {{ record.notes }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="notes-disclaimer">
+                    Notes are personal information provided by the user
+                    and are not clinically verified by VaxLife.
+                </p>
+            </section>
+
+            {% include "partials/_personalised_calendar.html" %}
+
+            {% set app_navigation_actions = [
+    {
+        "label": "Record another vaccination",
+        "href": url_for(
+            "record_vaccination",
+            profile_id=profile.id
+        ),
+        "style": "primary"
+    },
+    {
+        "label": "Return to Personal Vaccination Record",
+        "href": url_for(
+            "personal_vaccination_record",
+            profile_id=profile.id
+        ),
+        "style": "secondary"
+    },
+    {
+        "label": "Return to account",
+        "href": url_for("account"),
+        "style": "neutral"
+    }
+] %}
+            {% include "partials/_action_navigation.html" %}
+        </main>
+
+        {% set app_footer_extra_class = "confirmation-footer" %}
+        {% include "partials/_app_footer.html" %}
+
+    </body>
+</html>

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+flask_session/
+vaxlife.db
+vaxlife_runtime.db
+vaxlife_test.db

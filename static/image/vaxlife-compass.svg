@@ -1,0 +1,53 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 256 256"
+    role="img"
+    aria-labelledby="compass-title"
+>
+    <title id="compass-title">
+        VaxLife Evidence Compass
+    </title>
+
+    <g fill="none" stroke-width="32">
+        <path
+            d="M42 116A88 88 0 0 1 116 42"
+            stroke="#0F3B5B"
+        />
+        <path
+            d="M140 42A88 88 0 0 1 214 116"
+            stroke="#2BA7A0"
+        />
+        <path
+            d="M214 140A88 88 0 0 1 140 214"
+            stroke="#0F3B5B"
+        />
+        <path
+            d="M116 214A88 88 0 0 1 42 140"
+            stroke="#2BA7A0"
+        />
+    </g>
+
+    <g
+        fill="#0F3B5B"
+        stroke="#FFFFFF"
+        stroke-linejoin="round"
+        stroke-width="5"
+    >
+        <path d="M128 10 145 76h-34z" />
+        <path d="m246 128-66 17v-34z" />
+        <path d="m128 246-17-66h34z" />
+        <path d="M10 128 76 111v34z" />
+    </g>
+
+    <circle
+        cx="128"
+        cy="128"
+        r="54"
+        fill="#FFFFFF"
+    />
+
+    <path
+        d="M113 87h30v26h26v30h-26v26h-30v-26H87v-30h26z"
+        fill="#2BA7A0"
+    />
+</svg>

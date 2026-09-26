@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Frequently Asked Questions | VaxLife</title>
+    </head>
+
+    <body class="faq-page">
+        <!-- Reusable line icons for the complete FAQ. -->
+        <svg
+            class="faq-icon-library"
+            aria-hidden="true"
+        >
+            <symbol id="faq-icon-decision" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v18"></path>
+                <path d="M3 12h18"></path>
+            </symbol>
+
+            <symbol id="faq-icon-evidence" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.8-2.8 8.2-7 10-4.2-1.8-7-5.2-7-10V6l7-3z"></path>
+                <path d="M8.5 12l2.2 2.2 4.8-5"></path>
+            </symbol>
+
+            <symbol id="faq-icon-start" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M5 21c.6-5 2.9-7 7-7s6.4 2 7 7"></path>
+            </symbol>
+
+            <symbol id="faq-icon-record" viewBox="0 0 24 24">
+                <path d="M7 3h10"></path>
+                <path d="M9 2v3"></path>
+                <path d="M15 2v3"></path>
+                <rect x="4" y="4" width="16" height="17" rx="2"></rect>
+                <path d="M8 10h8"></path>
+                <path d="M8 14h8"></path>
+                <path d="M8 18h5"></path>
+            </symbol>
+
+            <symbol id="faq-icon-question" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9.8 9a2.4 2.4 0 014.6 1c0 2-2.4 2.2-2.4 4"></path>
+                <path d="M12 17h.01"></path>
+            </symbol>
+
+            <symbol id="faq-icon-calendar" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M8 3v4"></path>
+                <path d="M16 3v4"></path>
+                <path d="M3 10h18"></path>
+            </symbol>
+        </svg>
+
+        <header class="faq-hero">
+            <a
+                class="faq-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                    aria-hidden="true"
+                >
+                <span>VaxLife</span>
+            </a>
+
+            <div class="faq-hero-content">
+                <p class="faq-kicker">
+                    Clarity before action
+                </p>
+
+                <h1>Frequently Asked Questions</h1>
+
+                <p class="faq-hero-introduction">
+                    Understand what VaxLife does, how it reaches its results,
+                    what information it uses and where its limits begin.
+                </p>
+
+                <p class="faq-transparency-statement">
+                    VaxLife is designed to explain its reasoning, not hide it.
+                </p>
+            </div>
+
+            <nav
+                class="faq-quick-navigation"
+                aria-label="Frequently asked question sections"
+            >
+                <a href="#start-here">Start here</a>
+                <a href="#decision-engine">Decision Engine</a>
+                <a href="#evidence-engine">Evidence Engine</a>
+                <a href="#records-limits">Records &amp; limits</a>
+            </nav>
+        </header>
+
+        <main class="faq-main">
+            <section class="faq-engine-explanation">
+                <div class="faq-section-heading">
+                    <p class="faq-section-kicker">
+                        Two engines. Two questions.
+                    </p>
+
+                    <h2>
+                        Applicability and evidence are different
+                    </h2>
+                </div>
+
+                <div class="faq-engine-grid">
+                    <a
+                        class="faq-engine-card faq-decision-card"
+                        href="{{ url_for('vaccination_record_access') }}"
+                    >
+                        <svg
+                            class="faq-engine-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-decision"></use>
+                        </svg>
+
+                        <p class="faq-card-label">
+                            VaxLife Decision Engine
+                        </p>
+
+                        <h3>What may apply to me?</h3>
+
+                        <p>
+                            Uses structured vaccination rules and the
+                            information provided in your profile to explain
+                            whether a selected vaccination may currently
+                            apply to you.
+                        </p>
+
+                        <span class="faq-card-action">
+                            Open the Decision Engine
+                            <span aria-hidden="true">→</span>
+                        </span>
+                    </a>
+
+                    <a
+                        class="faq-engine-card faq-evidence-card"
+                        href="{{ url_for('safety_risks') }}"
+                    >
+                        <svg
+                            class="faq-engine-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-evidence"></use>
+                        </svg>
+
+                        <p class="faq-card-label">
+                            VaxLife Evidence Engine
+                        </p>
+
+                        <h3>What does the evidence tell me?</h3>
+
+                        <p>
+                            Organises carefully curated, source-linked evidence
+                            so you can understand disease burden, protection,
+                            durability, safety and adverse events.
+                        </p>
+
+                        <span class="faq-card-action">
+                            Explore the evidence
+                            <span aria-hidden="true">→</span>
+                        </span>
+                    </a>
+                </div>
+
+                <p class="faq-engine-principle">
+                    <strong>
+                        Applicability and evidence are intentionally kept
+                        separate.
+                    </strong>
+
+                    Evidence does not automatically create a recommendation,
+                    and a recommendation should never replace understanding
+                    the evidence.
+                </p>
+            </section>
+
+            <section class="faq-result-guide">
+                <div class="faq-section-heading">
+                    <p class="faq-section-kicker">
+                        How to read VaxLife
+                    </p>
+
+                    <h2>Three clear result states</h2>
+
+                    <p>
+                        The Decision Engine uses consistent states to explain
+                        what it found without hiding the reasoning behind the
+                        result.
+                    </p>
+                </div>
+
+                <div class="faq-state-grid">
+                    <article class="faq-state-card faq-state-recorded">
+                        <span
+                            class="faq-state-indicator"
+                            aria-hidden="true"
+                        ></span>
+
+                        <h3>Recorded</h3>
+
+                        <p>
+                            This vaccination and dose are already recorded in
+                            the selected person’s VaxLife vaccination history.
+                        </p>
+                    </article>
+
+                    <article class="faq-state-card faq-state-applies">
+                        <span
+                            class="faq-state-indicator"
+                            aria-hidden="true"
+                        ></span>
+
+                        <h3>May apply now</h3>
+
+                        <p>
+                            The Decision Engine indicates that the conditions
+                            currently evaluated by VaxLife are compatible with
+                            this vaccination.
+                        </p>
+                    </article>
+
+                    <article class="faq-state-card faq-state-not-applicable">
+                        <span
+                            class="faq-state-indicator"
+                            aria-hidden="true"
+                        ></span>
+
+                        <h3>Does not currently apply</h3>
+
+                        <p>
+                            The Decision Engine indicates that the vaccination
+                            does not currently apply and explains which
+                            evaluated condition produced that result.
+                        </p>
+                    </article>
+                </div>
+
+                <p class="faq-result-clarification">
+                    <strong>“May apply now” is not a medical prescription.</strong>
+                    It means that the conditions currently evaluated by
+                    VaxLife are compatible with that vaccination.
+                </p>
+            </section>
+
+            <div class="faq-sections">
+                <section
+                    id="start-here"
+                    class="faq-category faq-category-start"
+                >
+                    <div class="faq-category-heading">
+                        <svg
+                            class="faq-category-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-start"></use>
+                        </svg>
+
+                        <div>
+                            <p>01</p>
+                            <h2>Start here</h2>
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion">
+                        <details>
+                            <summary>What is VaxLife?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife is an educational vaccination
+                                        decision-support application.
+                                    </strong>
+
+                                    It combines public vaccination calendars,
+                                    a personal vaccination record, a rule-based
+                                    Decision Engine and a source-linked Evidence
+                                    Engine to make complex vaccination
+                                    information easier to understand and act
+                                    upon.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                What can I use without creating an account?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife’s public information does not
+                                        require an account.
+                                    </strong>
+
+                                    You can explore Vaccination Calendars, the
+                                    VaxLife Evidence Engine, Evidence
+                                    Fingerprints, FAQ and About. An account is
+                                    only required for personalised results,
+                                    profiles, vaccination records and saved
+                                    reminders.
+                                </p>
+
+                                <p class="faq-answer-action">
+                                    <a href="{{ url_for('vaccination_calendars') }}">
+                                        View public vaccination calendars →
+                                    </a>
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>Why would I create an account?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        One account can organise the vaccination
+                                        needs of a family.
+                                    </strong>
+
+                                    A parent can maintain separate profiles and
+                                    vaccination records for their children,
+                                    themselves and their partner. Each person’s
+                                    information remains organised separately
+                                    while the family can manage everything from
+                                    one account.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Which clinical profiles are currently supported?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife currently supports Healthy
+                                        Child, Healthy Adult and Adult Living
+                                        with HIV.
+                                    </strong>
+
+                                    Adult with Cancer and Travel Medicine are
+                                    planned future profiles. If a person’s
+                                    circumstances do not fit a supported
+                                    profile, VaxLife should not be used as
+                                    personalised guidance for that situation.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section
+                    id="decision-engine"
+                    class="faq-category faq-category-decision"
+                >
+                    <div class="faq-category-heading">
+                        <svg
+                            class="faq-category-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-decision"></use>
+                        </svg>
+
+                        <div>
+                            <p>02</p>
+                            <h2>Decision Engine</h2>
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion">
+                        <details>
+                            <summary>
+                                What does the VaxLife Decision Engine do?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        It checks whether a selected vaccination
+                                        may apply to a person.
+                                    </strong>
+
+                                    It compares the selected vaccination with
+                                    structured rules and, where relevant,
+                                    considers age, season, sexual-risk
+                                    information, CD4 status and recorded doses.
+                                    It returns an explainable result rather than
+                                    simply accepting or rejecting the selection.
+                                </p>
+
+                                <p class="faq-answer-action">
+                                    <a href="{{ url_for('vaccination_record_access') }}">
+                                        Open the Decision Engine →
+                                    </a>
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Does “May apply now” mean that I should be
+                                vaccinated?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>No.</strong>
+
+                                    It means that the conditions evaluated by
+                                    VaxLife are compatible with that
+                                    vaccination. It is not a prescription,
+                                    diagnosis or substitute for an individual
+                                    assessment by a qualified healthcare
+                                    professional.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Why does VaxLife show vaccinations that do not
+                                currently apply?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife shows the wider vaccination
+                                        landscape instead of hiding it.
+                                    </strong>
+
+                                    The Decision Engine classifies each
+                                    vaccination and explains why it may or may
+                                    not currently apply. This makes the result
+                                    more transparent and helps users understand
+                                    the complete calendar associated with their
+                                    circumstances.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Does VaxLife decide which vaccination should
+                                come first?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife does not create a clinical
+                                        priority between vaccinations.
+                                    </strong>
+
+                                    It identifies vaccinations that may apply
+                                    and explains why. Users can then discuss
+                                    those options with a healthcare professional
+                                    and decide which vaccination they want to
+                                    consider, record or remember.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section
+                    id="evidence-engine"
+                    class="faq-category faq-category-evidence"
+                >
+                    <div class="faq-category-heading">
+                        <svg
+                            class="faq-category-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-evidence"></use>
+                        </svg>
+
+                        <div>
+                            <p>03</p>
+                            <h2>Evidence Engine</h2>
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion">
+                        <details>
+                            <summary>
+                                What is the VaxLife Evidence Engine?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        It is VaxLife’s evidence-understanding
+                                        layer.
+                                    </strong>
+
+                                    It brings together carefully curated,
+                                    source-linked information on disease burden,
+                                    protection, durability, population impact,
+                                    common reactions and serious adverse events
+                                    to support more informed vaccination
+                                    decisions.
+                                </p>
+
+                                <p class="faq-answer-action">
+                                    <a href="{{ url_for('safety_risks') }}">
+                                        Explore the Evidence Engine →
+                                    </a>
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>What is an Evidence Fingerprint?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        An Evidence Fingerprint is a structured
+                                        view of the evidence behind one
+                                        vaccination.
+                                    </strong>
+
+                                    Instead of presenting a long generic fact
+                                    sheet, it organises evidence into repeatable
+                                    dimensions so users can understand disease
+                                    burden, protection, durability, population
+                                    impact, safety and what risks remain.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Where does the evidence come from?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        Evidence is selected from official
+                                        agencies, regulatory documents and
+                                        relevant scientific publications.
+                                    </strong>
+
+                                    Each evidence item links directly to its
+                                    source. The information is manually curated
+                                    and reviewed; VaxLife is not automatically
+                                    synchronised with every new guideline or
+                                    publication in real time.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Is an Evidence Fingerprint a systematic review
+                                or individual benefit–risk assessment?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>No.</strong>
+
+                                    It is a curated educational synthesis, not
+                                    a systematic review, meta-analysis or
+                                    individual benefit–risk calculation. It
+                                    does not attempt to contain the complete
+                                    scientific literature or determine by
+                                    itself whether one person should receive a
+                                    vaccination.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section
+                    id="records-limits"
+                    class="faq-category faq-category-limits"
+                >
+                    <div class="faq-category-heading">
+                        <svg
+                            class="faq-category-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <use href="#faq-icon-record"></use>
+                        </svg>
+
+                        <div>
+                            <p>04</p>
+                            <h2>Records &amp; limits</h2>
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion">
+                        <details>
+                            <summary>
+                                Is the Personal Vaccination Record an official
+                                medical record?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>No.</strong>
+
+                                    It is a personal record maintained by the
+                                    user. VaxLife stores what the user enters
+                                    but does not independently verify that a
+                                    vaccination was administered. It cannot
+                                    replace an official certificate, medical
+                                    record or healthcare-provider documentation.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Does VaxLife send reminder emails?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        VaxLife allows users to select and save
+                                        a future reminder date for a vaccination.
+                                    </strong>
+
+                                    Reminders are intended to be delivered by
+                                    email, but email delivery is not activated
+                                    in the current MVP. Until this functionality
+                                    is enabled, saved reminders remain available
+                                    in VaxLife for later consultation, but no
+                                    reminder email is sent.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                Can I delete my profiles or account data?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        Yes. VaxLife provides permanent deletion
+                                        controls for both profiles and accounts.
+                                    </strong>
+                                </p>
+
+                                <p>
+                                    Deleting an individual profile also removes
+                                    its vaccination history and saved reminders.
+                                    The account and any other profiles remain
+                                    available.
+                                </p>
+
+                                <p>
+                                    Deleting the entire account removes the
+                                    account and all associated profiles,
+                                    vaccination records and saved reminders.
+                                    These actions cannot be undone.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                How does VaxLife protect account and profile
+                                information?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        Passwords are stored as hashes and
+                                        private pages require authentication.
+                                    </strong>
+
+                                    Access controls restrict profiles to the
+                                    account that owns them. VaxLife remains an
+                                    academic prototype rather than a certified
+                                    electronic health-record system, so users
+                                    should avoid adding unnecessary sensitive
+                                    information to free-text notes.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                What should I do when VaxLife cannot cover my
+                                situation or disagrees with professional advice?
+                            </summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    <strong>
+                                        Current professional advice and official
+                                        guidance always take priority.
+                                    </strong>
+
+                                    Modern immunisation can require assessment
+                                    of diseases, treatments, exposure,
+                                    epidemiology, previous responses and,
+                                    sometimes, serology or antibody testing.
+                                    VaxLife does not interpret laboratory
+                                    results or implement every transversal
+                                    immunisation guideline.
+                                </p>
+
+                                <p>
+                                    The Decision Engine deliberately converts a
+                                    defined selection of recommendations into
+                                    transparent rules. Situations outside those
+                                    rules require individual professional
+                                    assessment. VaxLife is not an emergency
+                                    service or pharmacovigilance reporting
+                                    system.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+            </div>
+
+            <section class="faq-next-actions">
+                <div class="faq-section-heading">
+                    <p class="faq-section-kicker">
+                        Continue with VaxLife
+                    </p>
+
+                    <h2>Choose what you want to do next</h2>
+                </div>
+
+                <div class="faq-action-grid">
+                    <a href="{{ url_for('vaccination_record_access') }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#faq-icon-decision"></use>
+                        </svg>
+
+                        <span>
+                            <strong>Check a vaccination</strong>
+                            See whether a specific vaccination may apply.
+                        </span>
+
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="{{ url_for('safety_risks') }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#faq-icon-evidence"></use>
+                        </svg>
+
+                        <span>
+                            <strong>Explore the evidence</strong>
+                            Understand the evidence behind a vaccination.
+                        </span>
+
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="{{ url_for('vaccination_calendars') }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#faq-icon-calendar"></use>
+                        </svg>
+
+                        <span>
+                            <strong>View vaccination calendars</strong>
+                            Explore the complete public calendars.
+                        </span>
+
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <p class="faq-final-notice">
+                    VaxLife supports understanding and informed decisions.
+                    It does not replace individual medical advice.
+                </p>
+
+                
+            </section>
+        </main>
+    <footer class="calendars-footer">
+            <div class="calendars-footer-inner">
+                <a
+                    class="calendars-footer-home"
+                    href="{{ url_for('index') }}"
+                    aria-label="Return to VaxLife Home"
+                >
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                    <span aria-hidden="true">←</span>
+                    <span>Return to Home</span>
+                </a>
+
+                <div class="calendars-footer-grid">
+                    <div>
+                        <p class="calendars-footer-title">
+                            Educational reference
+                        </p>
+
+                        <p>
+                            These public calendars are not personalised
+                            to an individual's age, health information
+                            or vaccination history. Personal
+                            applicability is evaluated separately by
+                            the VaxLife Decision Engine.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="calendars-footer-title">
+                            VaxLife — CS50x Final Project
+                        </p>
+
+                        <p>
+                            VaxLife is an educational project and is not
+                            intended for clinical use or as a substitute
+                            for advice from a qualified healthcare
+                            professional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

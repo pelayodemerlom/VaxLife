@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Create profile | VaxLife</title>
+    </head>
+
+    <body class="create-profile-page">
+        {% if demo_session %}
+            <aside class="demo-notice" role="note">
+                <div>
+                    <strong>Create a fictional test profile</strong>
+                    <span>
+                        Do not enter a real name, date of birth or health
+                        information. Demo data is removed when you end the
+                        demo or within 12 hours.
+                    </span>
+                </div>
+            </aside>
+        {% endif %}
+
+        <header class="create-profile-header">
+            <a
+                class="create-profile-brand"
+                href="{{ url_for('index') }}"
+                aria-label="VaxLife Home"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                >
+                <span>VaxLife</span>
+            </a>
+        </header>
+
+        <main class="create-profile-main">
+            <section class="create-profile-introduction">
+                <p class="create-profile-eyebrow">
+                    New personal profile
+                </p>
+
+                <h1>Create a profile</h1>
+
+                <p>
+                    {% if demo_session %}
+                        Build a fictional profile and explore how VaxLife
+                        connects age, clinical context, vaccination history,
+                        decision rules and evidence.
+                    {% else %}
+                        Add a person to your account so VaxLife can understand
+                        their vaccination history and clinical context, and
+                        provide personalized, transparent and actionable
+                        immunization guidance.
+                    {% endif %}
+                </p>
+            </section>
+
+            <form
+                class="create-profile-form"
+                action="/profiles/create"
+                method="post"
+                novalidate
+            >
+                {% if error %}
+                    <p class="form-error create-profile-error" role="alert">
+                        {{ error }}
+                    </p>
+                {% endif %}
+
+                <!-- FIRST HORIZONTAL ROW -->
+                <div class="create-profile-primary-grid">
+                    <section class="create-profile-card create-profile-person">
+                        <div class="create-profile-card-heading">
+                            <span class="create-profile-number">01</span>
+
+                            <div>
+                                <p>Personal details</p>
+                                <h2>Person</h2>
+                            </div>
+                        </div>
+
+                        <div class="create-profile-person-grid">
+                            <div class="create-profile-field">
+                                <label for="name">Profile name</label>
+
+                                {% if demo_session %}
+                                    <span class="create-profile-field-help">
+                                        Use an alias, for example Demo Adult
+                                    </span>
+                                {% endif %}
+
+                                <input
+                                    autocomplete="{{ 'off' if demo_session else 'name' }}"
+                                    id="name"
+                                    name="name"
+                                    required
+                                    type="text"
+                                    value="{{ form.get('name', '') }}"
+                                >
+                            </div>
+
+                            <div class="create-profile-field">
+                                <label for="date_of_birth">
+                                    Date of birth
+                                </label>
+
+                                <input
+                                    id="date_of_birth"
+                                    name="date_of_birth"
+                                    required
+                                    type="date"
+                                    value="{{ form.get(
+                                        'date_of_birth',
+                                        ''
+                                    ) }}"
+                                >
+                            </div>
+
+                            <div class="create-profile-field">
+                                <label for="sex">Sex</label>
+
+                                <select id="sex" name="sex" required>
+                                    <option value="">
+                                        Select an option
+                                    </option>
+
+                                    {% for option in [
+                                        "Female",
+                                        "Male",
+                                        "Prefer not to say"
+                                    ] %}
+                                        <option
+                                            value="{{ option }}"
+                                            {% if
+                                                form.get('sex') == option
+                                            %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{ option }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="create-profile-field">
+                                <label for="relationship">
+                                    Relationship
+                                </label>
+
+                                <select
+                                    id="relationship"
+                                    name="relationship"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a relationship
+                                    </option>
+
+                                    {% for option in [
+                                        "Self",
+                                        "Child",
+                                        "Partner",
+                                        "Other family member"
+                                    ] %}
+                                        <option
+                                            value="{{ option }}"
+                                            {% if
+                                                form.get('relationship')
+                                                == option
+                                            %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            {{ option }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="create-profile-card create-profile-clinical">
+                        <div class="create-profile-card-heading">
+                            <span class="create-profile-number">02</span>
+
+                            <div>
+                                <p>Vaccination context</p>
+                                <h2>Clinical profile</h2>
+                            </div>
+                        </div>
+
+                        <div class="create-profile-field">
+                            <label for="clinical_profile_id">
+                                Clinical profile
+                            </label>
+
+                            <select
+                                id="clinical_profile_id"
+                                name="clinical_profile_id"
+                                required
+                            >
+                                <option value="">
+                                    Select a clinical profile
+                                </option>
+
+                                {% for clinical_profile in clinical_profiles %}
+                                    <option
+                                        value="{{ clinical_profile.id }}"
+                                        data-low-cd4="{{
+                                            'true'
+                                            if
+                                            clinical_profile.profile_category
+                                            == 'Adult Living with HIV'
+                                            else 'false'
+                                        }}"
+                                        {% if
+                                            form.get('clinical_profile_id')
+                                            == clinical_profile.id|string
+                                        %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{
+                                            clinical_profile.profile_category
+                                        }}
+                                    </option>
+                                {% endfor %}
+
+                                <option disabled>
+                                    Adult with Cancer — Coming soon
+                                </option>
+
+                                <option disabled>
+                                    Travel Medicine — Coming soon
+                                </option>
+                            </select>
+                        </div>
+
+                        <p class="create-profile-card-note">
+                            This determines which supported vaccination
+                            calendar and rules apply to the profile.
+                        </p>
+                    </section>
+
+                    <section class="create-profile-card create-profile-conditions">
+                        <div class="create-profile-card-heading">
+                            <span class="create-profile-number">03</span>
+
+                            <div>
+                                <p>Relevant variables</p>
+                                <h2>Conditions</h2>
+                            </div>
+                        </div>
+
+                        <div class="create-profile-field">
+                            <label for="sexual_risk">
+                                Sexual risk
+                            </label>
+
+                            <select
+                                id="sexual_risk"
+                                name="sexual_risk"
+                                required
+                            >
+                                <option value="">
+                                    Select an option
+                                </option>
+
+                                <option
+                                    value="0"
+                                    {% if
+                                        form.get('sexual_risk') == '0'
+                                    %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    No
+                                </option>
+
+                                <option
+                                    value="1"
+                                    {% if
+                                        form.get('sexual_risk') == '1'
+                                    %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    Yes
+                                </option>
+                            </select>
+                        </div>
+
+                        <div
+                            class="create-profile-cd4"
+                            id="low-cd4-field"
+                            hidden
+                        >
+                            <div class="create-profile-field">
+                                <label for="low_cd4">
+                                    CD4 range
+                                </label>
+
+                                <select id="low_cd4" name="low_cd4">
+                                    <option value="">
+                                        Select a CD4 range
+                                    </option>
+
+                                    <option
+                                        value="0"
+                                        {% if
+                                            form.get('low_cd4') == '0'
+                                        %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        CD4 ≥ 200 cells/µL
+                                    </option>
+
+                                    <option
+                                        value="1"
+                                        {% if
+                                            form.get('low_cd4') == '1'
+                                        %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        CD4 &lt; 200 cells/µL
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p class="create-profile-card-note">
+                            VaxLife uses only the structured variables
+                            currently supported by its Decision Engine.
+                        </p>
+                    </section>
+                </div>
+
+                <!-- SECOND HORIZONTAL ROW -->
+                <div class="create-profile-support-grid">
+                    <section class="create-profile-support-card">
+                        <div class="create-profile-support-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 11v6M12 7h.01"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p class="create-profile-support-label">
+                                Why this is used
+                            </p>
+
+                            <h2>Clear profile context</h2>
+
+                            <ul>
+                                <li>Keep each person’s records separate.</li>
+                                <li>Select the relevant clinical profile.</li>
+                                <li>Support transparent vaccination checks.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="create-profile-support-card">
+                        <div class="create-profile-support-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3l7 3v5c0 4.7-2.8 8.3-7 10-4.2-1.7-7-5.3-7-10V6z"></path>
+                                <path d="M9 12l2 2 4-5"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p class="create-profile-support-label">
+                                Personal information
+                            </p>
+
+                            <h2>Under your control</h2>
+
+                            <p>
+                                {% if demo_session %}
+                                    This fictional profile remains inside your
+                                    temporary browser session. Ending the demo
+                                    deletes it with its history and reminders.
+                                {% else %}
+                                    This profile remains associated with your
+                                    authenticated account and can be deleted
+                                    with its vaccination history and reminders.
+                                {% endif %}
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="create-profile-action-card">
+                        <p class="create-profile-action-label">
+                            Complete profile
+                        </p>
+
+                        <h2>Create this profile</h2>
+
+                        <p>
+                            Complete the required fields before continuing.
+                        </p>
+
+                        <button
+                            class="button button-primary create-profile-submit"
+                            type="submit"
+                        >
+                            <span>Create profile</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                        <a
+                            class="create-profile-return"
+                            href="{{ url_for('account') }}"
+                        >
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='image/vaxlife-compass.svg'
+                                ) }}"
+                                alt=""
+                            >
+                            <span aria-hidden="true">←</span>
+                            <span>Return to account</span>
+                        </a>
+                    </section>
+                </div>
+            </form>
+        </main>
+
+
+        <footer class="create-profile-footer">
+            <div class="create-profile-footer-inner">
+                <a
+                    class="create-profile-footer-return"
+                    href="{{ url_for('account') }}"
+                >
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                    >
+                    <span aria-hidden="true">←</span>
+                    <span>Return to account</span>
+                </a>
+
+                <div class="create-profile-footer-grid">
+                    <section>
+                        <h2>Personal profile information</h2>
+
+                        <p>
+                            The information entered here is used to create a
+                            personal profile and evaluate the vaccination rules
+                            currently supported by VaxLife.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2>VaxLife — CS50x Final Project</h2>
+
+                        <p>
+                            VaxLife is an educational project and is not
+                            intended for clinical use or as a substitute for
+                            advice from a qualified healthcare professional.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            const clinicalProfileSelect =
+                document.querySelector("#clinical_profile_id");
+
+            const lowCd4Field =
+                document.querySelector("#low-cd4-field");
+
+            const lowCd4Select =
+                document.querySelector("#low_cd4");
+
+            function updateLowCd4Field() {
+                const selectedOption =
+                    clinicalProfileSelect.options[
+                        clinicalProfileSelect.selectedIndex
+                    ];
+
+                const requiresLowCd4 =
+                    selectedOption.dataset.lowCd4 === "true";
+
+                lowCd4Field.hidden = !requiresLowCd4;
+                lowCd4Select.required = requiresLowCd4;
+
+                if (!requiresLowCd4) {
+                    lowCd4Select.value = "";
+                }
+            }
+
+            clinicalProfileSelect.addEventListener(
+                "change",
+                updateLowCd4Field
+            );
+
+            updateLowCd4Field();
+        </script>
+    </body>
+</html>

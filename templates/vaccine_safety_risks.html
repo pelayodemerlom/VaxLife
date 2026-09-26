@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=fingerprint-footer-only-1"
+            rel="stylesheet"
+        >
+
+        <title>
+            {{ evidence_fingerprint.vaccine.short_name }}
+            Evidence Fingerprint | VaxLife
+        </title>
+    </head>
+
+    <body class="ef-page">
+        <svg class="ef-icon-library" aria-hidden="true">
+            <symbol id="icon-vaccine" viewBox="0 0 24 24">
+                <path d="M14 4l6 6"></path>
+                <path d="M13 5l2-2 6 6-2 2"></path>
+                <path d="M4 20l7-7"></path>
+                <path d="M7 17l-2-2 8-8 4 4-8 8-2-2"></path>
+                <path d="M3 21l3-1-2-2-1 3z"></path>
+            </symbol>
+
+            <symbol id="icon-burden" viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="3"></circle>
+                <circle cx="17" cy="9" r="2.5"></circle>
+                <path d="M2.5 20c.5-4 2.4-6 5.5-6s5 2 5.5 6"></path>
+                <path d="M13 15c1-.9 2.3-1.4 4-1.4 2.7 0 4.2 1.8 4.5 5"></path>
+            </symbol>
+
+            <symbol id="icon-severity" viewBox="0 0 24 24">
+                <path d="M12 3l10 18H2L12 3z"></path>
+                <path d="M12 9v5"></path>
+                <circle cx="12" cy="17.5" r=".7"></circle>
+            </symbol>
+
+            <symbol id="icon-protection" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.8-2.8 8.2-7 10-4.2-1.8-7-5.2-7-10V6l7-3z"></path>
+                <path d="M8.5 12l2.2 2.2 4.8-5"></path>
+            </symbol>
+
+            <symbol id="icon-durability" viewBox="0 0 24 24">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l3 2"></path>
+                <path d="M9 3h6"></path>
+                <path d="M12 3v2"></path>
+            </symbol>
+
+            <symbol id="icon-impact" viewBox="0 0 24 24">
+                <path d="M4 19V9"></path>
+                <path d="M10 19V5"></path>
+                <path d="M16 19v-7"></path>
+                <path d="M22 19H2"></path>
+                <path d="M4 7l6-4 6 6 5-5"></path>
+            </symbol>
+
+            <symbol id="icon-remains" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5"></path>
+                <path d="M12 16h.01"></path>
+            </symbol>
+
+            <symbol id="icon-reactions" viewBox="0 0 24 24">
+                <path d="M12 3v5"></path>
+                <path d="M12 16v5"></path>
+                <path d="M3 12h5"></path>
+                <path d="M16 12h5"></path>
+                <path d="M5.6 5.6l3.5 3.5"></path>
+                <path d="M14.9 14.9l3.5 3.5"></path>
+                <path d="M18.4 5.6l-3.5 3.5"></path>
+                <path d="M9.1 14.9l-3.5 3.5"></path>
+            </symbol>
+
+            <symbol id="icon-adverse" viewBox="0 0 24 24">
+                <path d="M12 3l10 18H2L12 3z"></path>
+                <path d="M12 8v6"></path>
+                <circle cx="12" cy="17.5" r=".7"></circle>
+            </symbol>
+
+            <symbol id="icon-component" viewBox="0 0 24 24">
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="7" r="3"></circle>
+                <circle cx="17" cy="18" r="3"></circle>
+                <path d="M8.7 10.7l6.6-2.4"></path>
+                <path d="M8.5 13.5l6 3"></path>
+            </symbol>
+        </svg>
+
+        {% set category_icons = {
+            "VACCINE_OVERVIEW": "icon-vaccine",
+            "CURRENT_DISEASE_BURDEN": "icon-burden",
+            "DISEASE_SEVERITY": "icon-severity",
+            "PROTECTION_FROM_VACCINATION": "icon-protection",
+            "PROTECTION_DURABILITY": "icon-durability",
+            "POPULATION_IMPACT": "icon-impact",
+            "WHAT_REMAINS_AFTER_VACCINATION": "icon-remains",
+            "COMMON_REACTIONS_OF_THE_VACCINATION": "icon-reactions",
+            "SERIOUS_ADVERSE_EVENTS_OF_THE_VACCINATION": "icon-adverse",
+            "COMPONENT_SPECIFIC_ADVERSE_EVENT": "icon-component"
+        } %}
+
+        {% set benefit_categories = [
+            "VACCINE_OVERVIEW",
+            "CURRENT_DISEASE_BURDEN",
+            "DISEASE_SEVERITY",
+            "PROTECTION_FROM_VACCINATION",
+            "PROTECTION_DURABILITY",
+            "POPULATION_IMPACT",
+            "WHAT_REMAINS_AFTER_VACCINATION"
+        ] %}
+
+        {% set safety_categories = [
+            "COMMON_REACTIONS_OF_THE_VACCINATION",
+            "SERIOUS_ADVERSE_EVENTS_OF_THE_VACCINATION",
+            "COMPONENT_SPECIFIC_ADVERSE_EVENT"
+        ] %}
+
+        {% set evidence_stats = namespace(
+            dimensions=0,
+            signals=0
+        ) %}
+
+        {% for section in evidence_fingerprint.evidence_sections %}
+            {% if section["items"] %}
+                {% set evidence_stats.dimensions =
+                    evidence_stats.dimensions + 1 %}
+                {% set evidence_stats.signals =
+                    evidence_stats.signals
+                    + section["items"]|length %}
+            {% endif %}
+        {% endfor %}
+
+        {% macro evidence_section(section, number, safety=false) %}
+            {% set item_count = section["items"]|length %}
+            {% set section_slug =
+                section.category|lower|replace("_", "-") %}
+
+            <section
+                id="evidence-{{ section_slug }}"
+                class="
+                    ef-dimension
+                    {% if safety %}ef-dimension--safety{% endif %}
+                "
+                data-category="{{ section.category }}"
+            >
+                <div class="ef-dimension-heading">
+                    <svg
+                        class="ef-dimension-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <use
+                            href="#{{ category_icons.get(
+                                section.category,
+                                'icon-remains'
+                            ) }}"
+                        ></use>
+                    </svg>
+
+                    <p class="ef-dimension-number">
+                        {{ "%02d" | format(number) }}
+                    </p>
+
+                    <h3>{{ section.label }}</h3>
+                </div>
+
+                <div
+                    class="
+                        ef-card-grid
+                        ef-card-grid--count-{{ item_count }}
+                        {% if item_count > 1 and item_count % 2 == 1 %}
+                            ef-card-grid--odd
+                        {% endif %}
+                    "
+                >
+                    {% for item in section["items"] %}
+                        <article class="ef-card">
+                            <div class="ef-card-main">
+                                <h4>{{ item.headline }}</h4>
+
+                                {% for paragraph
+                                    in item.description.split('\n\n') %}
+                                    <p class="ef-card-description">
+                                        {{ paragraph | trim }}
+                                    </p>
+                                {% endfor %}
+                            </div>
+
+                            {% if item.vaccine_context %}
+                                <p class="ef-card-context">
+                                    <span>Applies to</span>
+                                    {{ item.vaccine_context }}
+                                </p>
+                            {% endif %}
+
+                            <p class="ef-card-source">
+                                <span>Source</span>
+
+                                <a
+                                    href="{{ item.source_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {{ item.source }}
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </p>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endmacro %}
+
+        <header class="ef-hero">
+            <div class="ef-shell">
+                <a
+                    class="ef-brand"
+                    href="{{ url_for('index') }}"
+                >
+                    VaxLife
+                </a>
+
+                <div class="ef-hero-grid">
+                    <div class="ef-hero-copy">
+                        <p class="ef-kicker">
+                            VaxLife Evidence Engine
+                        </p>
+
+                        <h1>
+                            {{ evidence_fingerprint.vaccine.short_name }}
+                        </h1>
+
+                        <p class="ef-vaccine-name">
+                            {{ evidence_fingerprint.vaccine.vaccine_name }}
+                        </p>
+
+                        <div class="ef-context-badge">
+                            <span>Evidence context</span>
+
+                            <strong>
+                                {% if selected_profile %}
+                                    {{ selected_profile.profile_category }}
+                                {% else %}
+                                    General vaccine evidence
+                                {% endif %}
+                            </strong>
+                        </div>
+                    </div>
+
+                        <aside
+                            class="ef-glance"
+                            aria-label="Evidence at a glance"
+                        >
+                            <div class="ef-glance-heading">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <use href="#icon-protection"></use>
+                                </svg>
+
+                                <div>
+                                    <p>Evidence at a glance</p>
+                                    <h2>What the evidence covers</h2>
+                                </div>
+                            </div>
+
+                            <dl class="ef-glance-stats">
+                                <div>
+                                    <dt>
+                                        {{ evidence_stats.dimensions }}
+                                    </dt>
+
+                                    <dd>Clinical questions</dd>
+                                </div>
+
+                                <div>
+                                    <dt>
+                                        {{ evidence_stats.signals }}
+                                    </dt>
+
+                                    <dd>Key findings</dd>
+                                </div>
+
+                                <div>
+                                    <dt>
+                                        {{ evidence_fingerprint.coverage
+                                            |length }}
+                                    </dt>
+
+                                    <dd>
+                                        {% if evidence_fingerprint.coverage
+                                            |length == 1 %}
+                                            Disease or type covered
+                                        {% else %}
+                                            Diseases or types covered
+                                        {% endif %}
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <p class="ef-glance-note">
+                                Disease burden, vaccine protection, duration and
+                                safety — brought together in one structured
+                                view.
+                            </p>
+                        </aside>
+                </div>
+            </div>
+        </header>
+
+        <main class="ef-main">
+            <div class="ef-shell">
+                <section class="ef-introduction">
+                    <p>
+                        Explore the Evidence Fingerprint for this
+                        vaccination: a structured view of disease burden,
+                        protection, durability, population impact, safety
+                        and adverse events.
+                    </p>
+                </section>
+
+                {% if evidence_fingerprint.coverage %}
+                    <section class="ef-coverage">
+                        <div class="ef-coverage-heading">
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <use href="#icon-protection"></use>
+                            </svg>
+
+                            <div>
+                                <p>Protection scope</p>
+
+                                <h2>
+                                    What this vaccination protects against
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="ef-coverage-list">
+                            {% for coverage
+                                in evidence_fingerprint.coverage %}
+                                <span>
+                                    {{ coverage.coverage_target }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                <section class="ef-fingerprint-intro">
+                    <div>
+                        <p class="ef-kicker">The complete picture</p>
+                        <h2>Evidence Fingerprint</h2>
+                    </div>
+
+                    <p>
+                        The Evidence Fingerprint examines vaccination
+                        through multiple connected dimensions, bringing
+                        benefits, risks, durability, disease burden and
+                        population impact together rather than presenting
+                        isolated facts.
+                    </p>
+                </section>
+
+                <nav
+                    class="ef-navigator"
+                    aria-label="Evidence Fingerprint dimensions"
+                >
+                    {% for section
+                        in evidence_fingerprint.evidence_sections %}
+                        {% set section_slug =
+                            section.category
+                            |lower
+                            |replace("_", "-") %}
+
+                        <a
+                            href="#evidence-{{ section_slug }}"
+                            data-evidence-link="{{ section_slug }}"
+                            data-category="{{ section.category }}"
+                            {% if loop.first %}
+                                class="is-active"
+                                aria-current="true"
+                            {% endif %}
+                        >
+                            <span
+                                class="ef-nav-dot"
+                                aria-hidden="true"
+                            ></span>
+
+                            <span class="ef-nav-number">
+                                {{ "%02d" | format(loop.index) }}
+                            </span>
+
+                            <span>{{ section.label }}</span>
+                        </a>
+                    {% endfor %}
+                </nav>
+
+                <section class="ef-family ef-family--benefit">
+                    <header class="ef-family-heading">
+                        <p>Evidence family</p>
+                        <h2>Benefit &amp; protection</h2>
+
+                        <span>
+                            Disease context, effectiveness, durability,
+                            population impact and residual risk.
+                        </span>
+                    </header>
+
+                    <div class="ef-family-body">
+                        {% for section
+                            in evidence_fingerprint.evidence_sections %}
+                            {% if section.category
+                                in benefit_categories %}
+                                {{ evidence_section(
+                                    section,
+                                    loop.index
+                                ) }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="ef-family ef-family--safety">
+                    <header class="ef-family-heading">
+                        <p>Evidence family</p>
+                        <h2>Safety profile</h2>
+
+                        <span>
+                            Common reactions, serious adverse events
+                            and formulation-specific signals.
+                        </span>
+                    </header>
+
+                    <div class="ef-safety-grid">
+                        {% for section
+                            in evidence_fingerprint.evidence_sections %}
+                            {% if section.category
+                                in safety_categories %}
+                                {{ evidence_section(
+                                    section,
+                                    loop.index,
+                                    true
+                                ) }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <aside class="ef-notice">
+                    <div class="ef-notice-icon" aria-hidden="true">
+                        i
+                    </div>
+
+                    <div>
+                        <h2>Understanding this evidence</h2>
+
+                        <p>
+                            Vaccine benefits and risks vary according
+                            to age, health, vaccination history and
+                            clinical circumstances. This evidence is
+                            educational and does not replace an individual
+                            assessment by a qualified healthcare
+                            professional.
+                        </p>
+                    </div>
+                </aside>
+
+                <nav
+                    class="ef-footer-navigation"
+                    aria-label="Evidence Engine navigation"
+                >
+                    <a
+                        class="ef-primary-action"
+                        href="{{ url_for('safety_risks') }}"
+                    >
+                        <span aria-hidden="true">←</span>
+                        Explore another vaccine
+                    </a>
+                </nav>
+            </div>
+        </main>
+
+        
+        {% set app_footer_extra_class = "ef-app-footer" %}
+        {% include "partials/_app_footer.html" %}
+
+<script>
+            const evidenceLinks = Array.from(
+                document.querySelectorAll("[data-evidence-link]")
+            );
+
+            const evidenceSections = Array.from(
+                document.querySelectorAll(".ef-dimension[id]")
+            );
+
+            function activateEvidenceLink(sectionId) {
+                evidenceLinks.forEach(function (link) {
+                    const isCurrent = (
+                        link.getAttribute("href")
+                        === "#" + sectionId
+                    );
+
+                    link.classList.toggle("is-active", isCurrent);
+
+                    if (isCurrent) {
+                        link.setAttribute("aria-current", "true");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            if ("IntersectionObserver" in window) {
+                const evidenceObserver = new IntersectionObserver(
+                    function (entries) {
+                        const visibleEntries = entries
+                            .filter(function (entry) {
+                                return entry.isIntersecting;
+                            })
+                            .sort(function (first, second) {
+                                return (
+                                    first.boundingClientRect.top
+                                    - second.boundingClientRect.top
+                                );
+                            });
+
+                        if (visibleEntries.length > 0) {
+                            activateEvidenceLink(
+                                visibleEntries[0].target.id
+                            );
+                        }
+                    },
+                    {
+                        rootMargin: "-18% 0px -68% 0px",
+                        threshold: 0
+                    }
+                );
+
+                evidenceSections.forEach(function (section) {
+                    evidenceObserver.observe(section);
+                });
+            }
+
+            evidenceLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    const sectionId = link
+                        .getAttribute("href")
+                        .slice(1);
+
+                    activateEvidenceLink(sectionId);
+                });
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}?v=global-brand-final"
+            rel="stylesheet"
+        >
+
+        <title>Why VaxLife Exists | VaxLife</title>
+    </head>
+
+    <body class="about-page">
+        <svg
+            class="about-icon-library"
+            aria-hidden="true"
+        >
+            <symbol id="about-icon-memory" viewBox="0 0 24 24">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l3 2"></path>
+                <path d="M9 3h6"></path>
+                <path d="M12 3v2"></path>
+            </symbol>
+
+            <symbol id="about-icon-personalisation" viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="3"></circle>
+                <path d="M2.5 20c.5-4 2.4-6 5.5-6s5 2 5.5 6"></path>
+                <path d="M17 5v6"></path>
+                <path d="M14 8h6"></path>
+                <path d="M16 16h5"></path>
+            </symbol>
+
+            <symbol id="about-icon-trust" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.8-2.8 8.2-7 10-4.2-1.8-7-5.2-7-10V6l7-3z"></path>
+                <path d="M8.5 12l2.2 2.2 4.8-5"></path>
+            </symbol>
+
+            <symbol id="about-icon-record" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="17" rx="2"></rect>
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <path d="M8 11h8"></path>
+                <path d="M8 15h5"></path>
+            </symbol>
+
+            <symbol id="about-icon-decision" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v18"></path>
+                <path d="M3 12h18"></path>
+            </symbol>
+
+            <symbol id="about-icon-evidence" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 4.8-2.8 8.2-7 10-4.2-1.8-7-5.2-7-10V6l7-3z"></path>
+                <path d="M8.5 12l2.2 2.2 4.8-5"></path>
+            </symbol>
+
+            <symbol id="about-icon-source" viewBox="0 0 24 24">
+                <path d="M7 4h10"></path>
+                <path d="M7 8h10"></path>
+                <path d="M7 12h6"></path>
+                <path d="M5 2h14a2 2 0 012 2v16a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2z"></path>
+            </symbol>
+
+            <symbol id="about-icon-clarity" viewBox="0 0 24 24">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M8.5 15.5A7 7 0 1115.5 15.5C14.5 16.3 14 17 14 18h-4c0-1-.5-1.7-1.5-2.5z"></path>
+            </symbol>
+
+            <symbol id="about-icon-transparent" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </symbol>
+
+            <symbol id="about-icon-real-life" viewBox="0 0 24 24">
+                <path d="M4 21V9l8-6 8 6v12"></path>
+                <path d="M9 21v-7h6v7"></path>
+            </symbol>
+
+            <symbol id="about-icon-action" viewBox="0 0 24 24">
+                <path d="M5 12h14"></path>
+                <path d="M14 7l5 5-5 5"></path>
+            </symbol>
+        </svg>
+
+        <header class="about-hero">
+            <a
+                class="about-brand"
+                href="{{ url_for('index') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='image/vaxlife-compass.svg'
+                    ) }}"
+                    alt=""
+                    aria-hidden="true"
+                >
+                <span>VaxLife</span>
+            </a>
+
+            <div class="about-hero-layout">
+                <div class="about-hero-story">
+                    <p class="about-eyebrow">
+                        Why VaxLife exists
+                    </p>
+
+                    <h1>
+                        The recommendation existed.<br>
+                        The care existed.<br>
+                        <span>The bridge between them did not.</span>
+                    </h1>
+
+                    <p class="about-hero-text">
+                        VaxLife began when a father realised that his son’s
+                        six-year vaccination had been delayed by almost a year.
+                    </p>
+
+                    <p class="about-hero-text">
+                        Nothing dramatic had failed. The recommendation
+                        existed. His family cared. Life had simply moved faster
+                        than prevention, and an important vaccination had
+                        slipped through.
+                    </p>
+
+                    <p class="about-larger-question">
+                        That small moment raised a larger question:
+                        <strong>
+                            Why should preventive healthcare depend so heavily
+                            on memory?
+                        </strong>
+                    </p>
+
+                    <p class="about-manifesto">
+                        Memory is not a preventive-health system.
+                    </p>
+                </div>
+
+                <aside class="about-moment-card">
+                    <p class="about-moment-label">
+                        The moment
+                    </p>
+
+                    <strong>
+                        Vaccination of a six-year-old child
+                    </strong>
+
+                    <span>Delayed by almost one year</span>
+
+                    <div class="about-moment-divider"></div>
+
+                    <p class="about-moment-label">
+                        One question
+                    </p>
+
+                    <blockquote>
+                        Why had no simple system warned us before the gap
+                        occurred?
+                    </blockquote>
+                </aside>
+            </div>
+        </header>
+
+        <main class="about-main">
+            <div class="about-story-line">
+                <section class="about-gaps">
+                    <div class="about-section-heading">
+                        <p class="about-eyebrow">
+                            One missed vaccine. Three gaps.
+                        </p>
+
+                        <h2>
+                            Important care can be lost between intention and
+                            action
+                        </h2>
+                    </div>
+
+                    <div class="about-gap-grid">
+                        <article class="about-gap-card about-gap-memory">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-memory"></use>
+                            </svg>
+
+                            <p class="about-gap-number about-number-emphasis">01</p>
+
+                            <h3>
+                                Important care can be missed without anyone
+                                being careless.
+                            </h3>
+
+                            <p>
+                                Prevention competes with work, family,
+                                changing dates and everyday life. A system that
+                                depends only on people remembering everything
+                                is a fragile system.
+                            </p>
+                        </article>
+
+                        <article class="about-gap-card about-gap-personalisation">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-personalisation"></use>
+                            </svg>
+
+                            <p class="about-gap-number about-number-emphasis">02</p>
+
+                            <h3>
+                                One calendar cannot represent every life.
+                            </h3>
+
+                            <p>
+                                Age, season and clinical context can change
+                                which vaccinations may apply. People living
+                                with HIV are one clear example of why
+                                preventive guidance must recognise meaningful
+                                differences rather than flatten them into one
+                                generic schedule.
+                            </p>
+                        </article>
+
+                        <article class="about-gap-card about-gap-trust">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-trust"></use>
+                            </svg>
+
+                            <p class="about-gap-number about-number-emphasis">03</p>
+
+                            <h3>
+                                More information has not always produced more
+                                understanding.
+                            </h3>
+
+                            <p>
+                                Reliable medical evidence now competes with
+                                misinformation, AI-generated content and
+                                increasingly convincing deepfakes. Finding
+                                information is easy. Knowing what deserves
+                                trust is harder.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-responses">
+                    <div class="about-section-heading">
+                        <p class="about-eyebrow">
+                            The architecture follows the problem
+                        </p>
+
+                        <h2>Three frictions. Three responses.</h2>
+
+                        <p>
+                            Each part of VaxLife exists because it answers a
+                            specific human problem.
+                        </p>
+                    </div>
+
+                    <div class="about-response-grid">
+                        <article class="about-response-card about-response-memory">
+                            <div class="about-response-problem">
+                                <span>Friction</span>
+                                Prevention should not depend on memory
+                            </div>
+
+                            <span
+                                class="about-response-arrow"
+                                aria-hidden="true"
+                            >
+                                ↓
+                            </span>
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-record"></use>
+                            </svg>
+
+                            <h3>Keep the future visible</h3>
+
+                            <p>
+                                Preserve what has happened in a personal
+                                vaccination record and turn future intentions
+                                into reminders chosen and stored by the user.
+                            </p>
+                        </article>
+
+                        <article class="about-response-card about-response-decision">
+                            <div class="about-response-problem">
+                                <span>Friction</span>
+                                Guidance is complex
+                            </div>
+
+                            <span
+                                class="about-response-arrow"
+                                aria-hidden="true"
+                            >
+                                ↓
+                            </span>
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-decision"></use>
+                            </svg>
+
+                            <p class="about-response-label">
+                                VaxLife Decision Engine
+                            </p>
+
+                            <h3>What may apply to me?</h3>
+
+                            <p>
+                                Transform structured vaccination rules and
+                                personal information into a clear, explainable
+                                result about what may currently apply.
+                            </p>
+                        </article>
+
+                        <article class="about-response-card about-response-evidence">
+                            <div class="about-response-problem">
+                                <span>Friction</span>
+                                Evidence is difficult to interpret
+                            </div>
+
+                            <span
+                                class="about-response-arrow"
+                                aria-hidden="true"
+                            >
+                                ↓
+                            </span>
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-evidence"></use>
+                            </svg>
+
+                            <p class="about-response-label">
+                                VaxLife Evidence Engine
+                            </p>
+
+                            <h3>What does the evidence tell me?</h3>
+
+                            <p>
+                                Transform carefully curated, source-linked
+                                evidence into an Evidence Fingerprint that
+                                people can understand and explore.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-conviction">
+                    <div class="about-conviction-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#about-icon-clarity"></use>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="about-eyebrow">
+                            The central conviction
+                        </p>
+
+                        <blockquote>
+                            Clinical knowledge should not remain implicit
+                            inside long guidelines or available only when the
+                            right professional is present at the right moment.
+                        </blockquote>
+
+                        <p>
+                            It should be structured, made computable and
+                            transformed into understandable decision support
+                            that helps people take informed action.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="about-direction">
+                    <div class="about-mission-vision">
+                        <article class="about-mission-card">
+                            <svg
+                                class="about-direction-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <use href="#about-icon-action"></use>
+                            </svg>
+
+                            <p class="about-eyebrow">Mission</p>
+
+                            <h2>
+                                Make preventive healthcare understandable and
+                                actionable
+                            </h2>
+
+                            <p>
+                                Transform complex vaccination knowledge into
+                                clear, trustworthy and personalised guidance.
+                            </p>
+                        </article>
+
+                        <article class="about-vision-card">
+                            <svg
+                                class="about-direction-icon"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <use href="#about-icon-trust"></use>
+                            </svg>
+
+                            <p class="about-eyebrow">Vision</p>
+
+                            <h2>
+                                No one left unprotected
+                            </h2>
+
+                            <p>
+                                A world where complexity, forgetfulness or
+                                misinformation never stand between a person
+                                and informed preventive action.
+                            </p>
+                        </article>
+                    </div>
+
+                    <p class="about-credo">
+                        <strong>Evidence before opinion.</strong>
+                        <strong>Explanation before instruction.</strong>
+                        <strong>Informed choice above all.</strong>
+                    </p>
+                </section>
+
+                <section class="about-principles">
+                    <div class="about-section-heading">
+                        <p class="about-eyebrow">
+                            Five principles
+                        </p>
+
+                        <h2>How VaxLife should earn trust</h2>
+                    </div>
+
+                    <div class="about-principle-grid">
+                        <article>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-source"></use>
+                            </svg>
+
+                            <p>
+                                Every result should be traceable to trustworthy
+                                sources.
+                            </p>
+                        </article>
+
+                        <article>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-clarity"></use>
+                            </svg>
+
+                            <p>
+                                People should not have to decode vaccination
+                                schedules on their own.
+                            </p>
+                        </article>
+
+                        <article>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-transparent"></use>
+                            </svg>
+
+                            <p>
+                                A result can adapt to the user without becoming
+                                a black box.
+                            </p>
+                        </article>
+
+                        <article>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-real-life"></use>
+                            </svg>
+
+                            <p>
+                                Prevention must work even when life is busy,
+                                imperfect or interrupted.
+                            </p>
+                        </article>
+
+                        <article>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#about-icon-action"></use>
+                            </svg>
+
+                            <p>
+                                Information only becomes useful when people can
+                                understand and act on it.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-author">
+                    <div class="about-portrait">
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='image/pelayo-de-merlo.png.png'
+                            ) }}"
+                            alt="Pelayo de Merlo"
+                        >
+                    </div>
+
+                    <div class="about-author-story">
+                        <p class="about-eyebrow">
+                            A personal note
+                        </p>
+
+                        <h2>I am Pelayo de Merlo, MD.</h2>
+
+                        <p>
+                            I am an anaesthesiologist, healthcare executive in
+                            Madrid, father of two and lifelong student.
+                        </p>
+
+                        <p>
+                            I built VaxLife after a small gap in my own family
+                            exposed a larger systems problem: important
+                            preventive care still depends too heavily on
+                            memory, fragmented information and access to
+                            someone who knows how to interpret it.
+                        </p>
+
+                        <p>
+                            I have always believed that education is a form of
+                            care. Knowledge should not remain buried in
+                            guidelines or restricted to professional
+                            conversations. It should be structured, explained
+                            and made useful.
+                        </p>
+
+                        <p>
+                            The Adult Living with HIV profile is not an
+                            afterthought. It reflects a personal and
+                            professional conviction that preventive medicine
+                            must recognise different lives and different needs
+                            rather than flatten everyone into the same generic
+                            calendar.
+                        </p>
+
+                        <p>
+                            The Evidence Engine reflects another conviction:
+                            when misinformation becomes easier to produce,
+                            trustworthy evidence must become easier to
+                            understand.
+                        </p>
+
+                        <div class="about-signature">
+                            <strong>Pelayo de Merlo, MD</strong>
+
+                            <span>
+                                Father · Physician · Healthcare leader ·
+                                Lifelong learner
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-transparency">
+                    <div class="about-section-heading">
+                        <p class="about-eyebrow">
+                            Built transparently
+                        </p>
+
+                        <h2>What this project is today</h2>
+                    </div>
+
+                    <div class="about-transparency-grid">
+                        <article>
+                            <span class="about-number-emphasis">01</span>
+                            <h3>Academic foundation</h3>
+
+                            <p>
+                                VaxLife was created as the Final Project for
+                                Harvard’s CS50x using Flask, Python, SQLite,
+                                HTML, CSS and JavaScript.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span class="about-number-emphasis">02</span>
+                            <h3>AI assistance</h3>
+
+                            <p>
+                                Codex and generative AI were used as
+                                development and review tools. Product
+                                direction, evidence selection, architectural
+                                decisions, testing and final responsibility
+                                remained with the author.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span class="about-number-emphasis">03</span>
+                            <h3>Current scope</h3>
+
+                            <p>
+                                VaxLife is an educational MVP supporting
+                                Healthy Child, Healthy Adult and Adult Living
+                                with HIV profiles in Spain. It is not an
+                                electronic health record, prescription system
+                                or replacement for professional medical advice.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="about-promise">
+                    <p class="about-eyebrow">
+                        The VaxLife promise
+                    </p>
+
+                    <h2>
+                        No one should be left unprotected because the right
+                        information was too complex, prevention depended only
+                        on memory, or misinformation was louder than evidence.
+                    </h2>
+
+                    <div class="about-promise-actions">
+                        <a href="{{ url_for('vaccination_record_access') }}">
+                            Explore the Decision Engine
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="{{ url_for('safety_risks') }}">
+                            Explore the Evidence Engine
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <p class="about-return-home">
+                        <a href="{{ url_for('index') }}">
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='image/vaxlife-compass.svg'
+                        ) }}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <span aria-hidden="true">←</span>
+                    <span>Return to Home</span>
+                </a>
+                    </p>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

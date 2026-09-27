@@ -8,6 +8,10 @@ An explainable vaccination decision-support and evidence platform built with Pyt
 
 #### Video Demo: https://youtu.be/S3ThvvBPOhk
 
+#### Live Demo: https://vaxlife.onrender.com
+
+The live deployment is a temporary public demonstration environment. Use fictional information only; demo profiles and records are deleted when the demo ends or within 12 hours.
+
 ## Description
 
 > **I did not want to build another vaccination record. I wanted to explore how clinical knowledge could be represented explicitly, interpreted computationally and explained transparently.**

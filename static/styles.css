@@ -16538,4 +16538,71 @@ Remove only that internal margin.
     }
 }
 
+/* ========================================================================== */
+/* NARROW MOBILE SAFETY                                                       */
+/* ========================================================================== */
+
+/*
+ * Keep the private demo journey inside very narrow phone viewports. These
+ * rules only remove desktop minimum widths; wider layouts are unchanged.
+ */
+@media (max-width: 400px) {
+    .personal-record-header {
+        align-items: center;
+        gap: 8px;
+    }
+
+    .personal-record-brand {
+        gap: 9px;
+        min-width: 0;
+    }
+
+    .personal-record-compass {
+        height: 40px;
+        width: 40px;
+    }
+
+    .personal-record-wordmark {
+        font-size: 1.65rem;
+    }
+
+    .personal-record-logout {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+    }
+
+    .demo-header-pill + .personal-record-logout {
+        margin-left: 0;
+    }
+
+    .personal-record-workspace,
+    .personal-record-card-grid,
+    .personal-record-card,
+    .check-page-main,
+    .check-page-workspace,
+    .check-page-form,
+    .check-page-submit {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .personal-record-button,
+    .check-page-submit,
+    .check-page-submit .button {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .personal-record-button,
+    .check-page-submit .button {
+        gap: 12px;
+    }
+
+    body.account-page .account-record-link {
+        gap: 8px;
+        padding-left: 0;
+        white-space: normal;
+    }
+}
+
 

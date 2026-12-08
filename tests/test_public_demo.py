@@ -34,6 +34,65 @@ class PublicDemoSmokeTest(unittest.TestCase):
     def setUp(self):
         self.client = vaxlife.app.test_client()
 
+    def test_vaxlife_2_public_knowledge_engine(self):
+        """Verify every catalogue option reaches its Evidence Fingerprint."""
+
+        home = self.client.get("/")
+        self.assertEqual(home.status_code, 200)
+        self.assertIn(b"VaxLife Knowledge Engine", home.data)
+
+        self.assertEqual(self.client.get("/knowledge").status_code, 200)
+        self.assertEqual(
+            self.client.get("/knowledge/search").status_code,
+            200,
+        )
+
+        for path in (
+            "/about",
+            "/faq",
+            "/healthz",
+            "/safety-risks",
+            "/vaccination-calendars",
+            "/vaccination-record",
+        ):
+            self.assertEqual(self.client.get(path).status_code, 200)
+
+        options = vaxlife.evidence_search_options
+        self.assertEqual(len(options), 178)
+
+        vaccine_ids = {option["vaccine_id"] for option in options}
+        self.assertEqual(len(vaccine_ids), 21)
+
+        for option in options:
+            response = self.client.get(
+                "/api/evidence-search",
+                query_string={"q": option["term"]},
+            )
+            self.assertEqual(response.status_code, 200)
+
+            payload = response.get_json()
+            self.assertIsInstance(payload, list)
+            self.assertTrue(
+                all(set(result) == {"label", "url"} for result in payload)
+            )
+            self.assertIn(
+                f"/vaccines/{option['vaccine_id']}/safety-risks",
+                {result["url"] for result in payload},
+            )
+
+        for vaccine_id in vaccine_ids:
+            response = self.client.get(
+                f"/vaccines/{vaccine_id}/safety-risks"
+            )
+            self.assertEqual(response.status_code, 200)
+
+        empty = self.client.get(
+            "/api/evidence-search",
+            query_string={"q": ""},
+        )
+        self.assertEqual(empty.status_code, 200)
+        self.assertEqual(empty.get_json(), [])
+
     def test_complete_disposable_demo_journey(self):
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)

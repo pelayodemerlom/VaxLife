@@ -10,7 +10,14 @@
             rel="stylesheet"
         >
 
-        <title>Frequently Asked Questions | VaxLife</title>
+        <title>Frequently Asked Questions | VaxLife 2.0</title>
+
+        <!-- VaxLife 2.0 stylesheet. -->
+        <link
+            href="{{ url_for('static', filename='knowledge.css') }}"
+            rel="stylesheet"
+        >
+
     </head>
 
     <body class="faq-page">
@@ -60,21 +67,8 @@
         </svg>
 
         <header class="faq-hero">
-            <a
-                class="faq-brand"
-                href="{{ url_for('index') }}"
-                aria-label="VaxLife Home"
-            >
-                <img
-                    src="{{ url_for(
-                        'static',
-                        filename='image/vaxlife-compass.svg'
-                    ) }}"
-                    alt=""
-                    aria-hidden="true"
-                >
-                <span>VaxLife</span>
-            </a>
+            {% set app_brand_extra_class = "knowledge-brand" %}
+            {% include "partials/_app_brand.html" %}
 
             <div class="faq-hero-content">
                 <p class="faq-kicker">
@@ -806,7 +800,7 @@
                     It does not replace individual medical advice.
                 </p>
 
-                
+
             </section>
         </main>
     <footer class="calendars-footer">
@@ -836,17 +830,17 @@
                         </p>
 
                         <p>
-                            These public calendars are not personalised
-                            to an individual's age, health information
-                            or vaccination history. Personal
-                            applicability is evaluated separately by
-                            the VaxLife Decision Engine.
+                            VaxLife provides educational information on vaccination, immunization and scientific evidence. It supports understanding and informed decisions, but does not replace individual medical advice.
                         </p>
                     </div>
 
                     <div>
                         <p class="calendars-footer-title">
-                            VaxLife — CS50x Final Project
+                            VaxLife 2.0 — Harvard CS50x &amp; CS50P
+                        </p>
+
+                        <p>
+                            Originally developed as the CS50x Final Project, VaxLife has evolved through CS50P with the introduction of the Knowledge Engine and its Python-powered Evidence Search.
                         </p>
 
                         <p>

@@ -11,7 +11,13 @@
             rel="stylesheet"
         >
 
-        <title>VaxLife</title>
+        <!-- VaxLife 2.0 stylesheet. -->
+        <link
+            href="{{ url_for('static', filename='knowledge.css') }}"
+            rel="stylesheet"
+        >
+
+        <title>VaxLife 2.0</title>
     </head>
 
     <body class="home-page">
@@ -63,7 +69,7 @@
                         >
                             <span class="vaxlife-brand-vax">Vax</span><span
                                 class="vaxlife-brand-life"
-                            >Life</span>
+                            >Life</span> <span style="font-size:0.65em;color:#174c70;letter-spacing:0.04em !important;margin-left:0.25em;">2.0</span>
                         </span>
                     </span>
                 </a>
@@ -87,16 +93,16 @@
             <h2>Explore VaxLife</h2>
 
             <!--
-                Pelayo defined the final Home hierarchy:
+                VaxLife 2.0 Home hierarchy:
 
                 1. VaxLife Decision Engine.
                 2. VaxLife Evidence Engine.
-                3. Vaccination Calendars.
-                4. FAQ.
+                3. VaxLife Knowledge Engine.
+                4. Vaccination Calendars.
                 5. About.
 
-                The two engines share the principal upper row.
-                The three supporting areas share the lower row.
+                The three engines share the principal upper row.
+                The two supporting areas share the lower row.
             -->
             <section class="home-grid">
                 <!-- Principal VaxLife Decision Engine. -->
@@ -173,6 +179,42 @@
                     </a>
                 </article>
 
+                <!-- Principal VaxLife Knowledge Engine. -->
+                <article class="engine-card knowledge-engine-card">
+                    <a
+                        class="engine-card-link"
+                        href="{{ url_for('knowledge') }}"
+                    >
+                        <svg
+                            class="card-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 7v14"></path>
+                            <path d="M12 7C9 4 5 4 2 5v14c3-1 7-1 10 2"></path>
+                            <path d="M12 7c3-3 7-3 10-2v14c-3-1-7-1-10 2"></path>
+                        </svg>
+
+                        <h3>VaxLife Knowledge Engine</h3>
+
+                        <p>
+                            Knowledge empowers better decisions. Explore reliable scientific information, navigate complexity and build your own understanding of vaccination.
+                        </p>
+
+                        <p class="engine-capability">
+                            <strong>Evidence Search:</strong>
+                            search by vaccine, disease, pathogen or abbreviation
+                            and access the relevant scientific evidence.
+                        </p>
+
+                        <p class="engine-capability">
+                            <strong>Frequently Asked Questions:</strong>
+                            understand how VaxLife works, how it reaches its
+                            results and where its limits begin.
+                        </p>
+                    </a>
+                </article>
+
                 <!-- Public vaccination calendars. -->
                 <article class="home-calendar-card">
                     <svg
@@ -201,33 +243,6 @@
                     <p>
                         Explore complete, visual and navigable vaccination
                         calendars for each supported clinical profile.
-                    </p>
-                </article>
-
-                <!-- Public frequently asked questions. -->
-                <article class="home-faq-card">
-                    <svg
-                        class="card-icon"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <path
-                            d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"
-                        ></path>
-                        <line x1="12" y1="17" x2="12" y2="17"></line>
-                    </svg>
-
-                    <h3>
-                        <a href="{{ url_for('faq') }}">
-                            FAQ
-                        </a>
-                    </h3>
-
-                    <p>
-                        Find clear answers to common questions about VaxLife,
-                        vaccination guidance and how recommendations are
-                        calculated.
                     </p>
                 </article>
 
@@ -285,24 +300,24 @@
                         </p>
 
                         <p>
-                            These public calendars are not personalised
-                            to an individual's age, health information
-                            or vaccination history. Personal
-                            applicability is evaluated separately by
-                            the VaxLife Decision Engine.
+                            VaxLife provides educational information on
+                            vaccination, immunization and scientific
+                            evidence. It is not intended for clinical
+                            use or as a substitute for advice from a
+                            qualified healthcare professional.
                         </p>
                     </div>
 
                     <div>
                         <p class="calendars-footer-title">
-                            VaxLife — CS50x Final Project
+                            VaxLife 2.0 — Harvard CS50x &amp; CS50P
                         </p>
 
                         <p>
-                            VaxLife is an educational project and is not
-                            intended for clinical use or as a substitute
-                            for advice from a qualified healthcare
-                            professional.
+                            Originally developed as the CS50x Final Project,
+                            VaxLife has evolved through CS50P with the
+                            introduction of the Knowledge Engine and
+                            its Python-powered Evidence Search.
                         </p>
                     </div>
                 </div>

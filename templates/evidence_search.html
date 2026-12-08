@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <!-- Reuse the existing VaxLife stylesheets. -->
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}"
+            rel="stylesheet"
+        >
+
+        <link
+            href="{{ url_for('static', filename='knowledge.css') }}"
+            rel="stylesheet"
+        >
+
+        <title>Evidence Search | VaxLife 2.0</title>
+
+    </head>
+
+
+    <body class="knowledge-page evidence-search-page">
+
+        <!-- Reuse the corporate brand and animated Compass. -->
+
+        <header class="knowledge-header">
+
+            {% set app_brand_extra_class = "knowledge-brand" %}
+            {% include "partials/_app_brand.html" %}
+
+        </header>
+
+
+        <main class="knowledge-main">
+
+            <!-- EVIDENCE SEARCH INTRODUCTION -->
+
+            <section class="knowledge-introduction">
+
+                <p class="knowledge-kicker">
+                    Evidence before opinion
+                </p>
+
+                <h1>Evidence Search</h1>
+
+                <p class="knowledge-description">
+                    In a world of abundant information, reliable
+                    knowledge matters. Explore the science behind
+                    vaccination through structured evidence grounded
+                    in reliable sources. Look beyond headlines,
+                    question assumptions and build your own
+                    understanding of the benefits, risks and
+                    uncertainties.
+                </p>
+
+            </section>
+
+
+            <!-- SEARCH INTERFACE -->
+
+            <section class="evidence-search-panel">
+
+                <h2>What would you like to understand?</h2>
+
+                <label for="evidence-query">
+                    Search by vaccine, disease, pathogen or abbreviation.
+                </label>
+
+                <div class="evidence-search-input-wrapper">
+
+                    <svg
+                        class="evidence-search-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="10.5"
+                            cy="10.5"
+                            r="7"
+                        ></circle>
+
+                        <path d="M16 16l5 5"></path>
+                    </svg>
+
+                    <input
+                        type="search"
+                        id="evidence-query"
+                        placeholder="Start exploring the evidence..."
+                        autocomplete="off"
+                        aria-describedby="evidence-search-examples"
+                    >
+
+                </div>
+
+
+                <!-- Dynamic search results will appear here. -->
+
+                <div
+                    id="evidence-results"
+                    class="evidence-results"
+                ></div>
+
+                <p
+                    id="evidence-search-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- Help users discover available search terms. -->
+
+                <p
+                    id="evidence-search-examples"
+                    class="evidence-search-examples"
+                >
+                    Try HPV, RSV, whooping cough, tetanus or rotavirus.
+                </p>
+
+            </section>
+
+
+            <!-- PRINCIPLES OF SCIENTIFIC KNOWLEDGE -->
+
+            <section
+                class="evidence-principles"
+                aria-label="Principles of scientific knowledge"
+            >
+
+                <article class="evidence-principle">
+
+                    <h3>Reliable sources</h3>
+
+                    <p>
+                        Scientific evidence with traceable references.
+                    </p>
+
+                </article>
+
+
+                <article class="evidence-principle">
+
+                    <h3>Clarity through structure</h3>
+
+                    <p>
+                        Complex science organized into
+                        understandable information.
+                    </p>
+
+                </article>
+
+
+                <article class="evidence-principle">
+
+                    <h3>Critical understanding</h3>
+
+                    <p>
+                        Explore benefits, risks, limitations
+                        and uncertainty.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- INDIVIDUAL EMPOWERMENT -->
+
+            <blockquote class="evidence-philosophy">
+
+                The purpose of knowledge is not to tell
+                people what to think, but to empower
+                them to think for themselves.
+
+            </blockquote>
+
+
+            <!-- RETURN TO KNOWLEDGE ENGINE -->
+
+            <nav class="evidence-navigation">
+
+                <a href="{{ url_for('knowledge') }}">
+
+                    &larr; Return to Knowledge Engine
+
+                </a>
+
+            </nav>
+
+        </main>
+
+
+        <!-- Reuse the shared educational footer. -->
+
+        {% include "partials/_app_footer.html" %}
+
+        <script
+            src="{{ url_for('static', filename='evidence-search.js') }}"
+        ></script>
+
+    </body>
+
+</html>

@@ -1,0 +1,892 @@
+[
+    {
+        "term": "hexavalent",
+        "label": "Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hexavalent vaccine",
+        "label": "Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "dtpa ipv hib hepb",
+        "label": "Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "dtpaipvhibhepb",
+        "label": "Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "dtpa ipv",
+        "label": "DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "dtpaipv",
+        "label": "DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "hepatitis b vaccine",
+        "label": "Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "hepb",
+        "label": "Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "hep b",
+        "label": "Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "rotarix",
+        "label": "Rotarix",
+        "vaccine_id": 4
+    },
+    {
+        "term": "pneumococcal conjugate vaccine",
+        "label": "Pneumococcal conjugate vaccine (PCV)",
+        "vaccine_id": 5
+    },
+    {
+        "term": "pcv",
+        "label": "Pneumococcal conjugate vaccine (PCV)",
+        "vaccine_id": 5
+    },
+    {
+        "term": "meningococcal b vaccine",
+        "label": "Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "menb",
+        "label": "Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "men b",
+        "label": "Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "meningococcal c vaccine",
+        "label": "Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "menc",
+        "label": "Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "men c",
+        "label": "Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "meningococcal acwy vaccine",
+        "label": "Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "menacwy",
+        "label": "Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "men acwy",
+        "label": "Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "mmr",
+        "label": "MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "mmr vaccine",
+        "label": "MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "measles mumps rubella",
+        "label": "MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "measles mumps and rubella vaccine",
+        "label": "MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "varicella vaccine",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "chickenpox vaccine",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "var",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "human papillomavirus vaccine",
+        "label": "HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "hpv vaccine",
+        "label": "HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "influenza vaccine",
+        "label": "Influenza vaccine",
+        "vaccine_id": 12
+    },
+    {
+        "term": "flu vaccine",
+        "label": "Influenza vaccine",
+        "vaccine_id": 12
+    },
+    {
+        "term": "nirsevimab",
+        "label": "RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "rsv immunization with nirsevimab",
+        "label": "RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "rsv immunisation with nirsevimab",
+        "label": "RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "tetanus and diphtheria vaccine",
+        "label": "Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "td",
+        "label": "Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "herpes zoster vaccine",
+        "label": "Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "shingles vaccine",
+        "label": "Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "hz",
+        "label": "Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "covid 19 vaccine",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "covid vaccine",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "mpox vaccine",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "monkeypox vaccine",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "hepatitis a vaccine",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "hepa",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "hep a",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "pneumococcal polysaccharide vaccine",
+        "label": "Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "ppsv23",
+        "label": "Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "ppsv 23",
+        "label": "Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "respiratory syncytial virus vaccine",
+        "label": "RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "rsv vaccine",
+        "label": "RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "rotateq",
+        "label": "RotaTeq",
+        "vaccine_id": 21
+    },
+    {
+        "term": "rotavirus vaccine",
+        "label": "Rotarix",
+        "vaccine_id": 4
+    },
+    {
+        "term": "rotavirus vaccine",
+        "label": "RotaTeq",
+        "vaccine_id": 21
+    },
+    {
+        "term": "diphtheria",
+        "label": "Diphtheria · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "diphtheria",
+        "label": "Diphtheria · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "diphtheria",
+        "label": "Diphtheria · Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "tetanus",
+        "label": "Tetanus · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "tetanus",
+        "label": "Tetanus · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "tetanus",
+        "label": "Tetanus · Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "lockjaw",
+        "label": "Tetanus · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "lockjaw",
+        "label": "Tetanus · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "lockjaw",
+        "label": "Tetanus · Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "pertussis",
+        "label": "Whooping cough · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "pertussis",
+        "label": "Whooping cough · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "whooping cough",
+        "label": "Whooping cough · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "whooping cough",
+        "label": "Whooping cough · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "poliomyelitis",
+        "label": "Polio · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "poliomyelitis",
+        "label": "Polio · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "polio",
+        "label": "Polio · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "polio",
+        "label": "Polio · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "haemophilus influenzae type b disease",
+        "label": "Hib disease · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hib disease",
+        "label": "Hib disease · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hepatitis b",
+        "label": "Hepatitis B · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hepatitis b",
+        "label": "Hepatitis B · Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "rotavirus disease",
+        "label": "Rotavirus disease · Rotarix",
+        "vaccine_id": 4
+    },
+    {
+        "term": "rotavirus disease",
+        "label": "Rotavirus disease · RotaTeq",
+        "vaccine_id": 21
+    },
+    {
+        "term": "rotavirus gastroenteritis",
+        "label": "Rotavirus disease · Rotarix",
+        "vaccine_id": 4
+    },
+    {
+        "term": "rotavirus gastroenteritis",
+        "label": "Rotavirus disease · RotaTeq",
+        "vaccine_id": 21
+    },
+    {
+        "term": "pneumococcal disease",
+        "label": "Pneumococcal disease · Pneumococcal conjugate vaccine (PCV)",
+        "vaccine_id": 5
+    },
+    {
+        "term": "pneumococcal disease",
+        "label": "Pneumococcal disease · Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "pneumococcus",
+        "label": "Pneumococcal disease · Pneumococcal conjugate vaccine (PCV)",
+        "vaccine_id": 5
+    },
+    {
+        "term": "pneumococcus",
+        "label": "Pneumococcal disease · Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "meningococcal disease",
+        "label": "Meningococcal disease · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "meningococcal disease",
+        "label": "Meningococcal disease · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "meningococcal disease",
+        "label": "Meningococcal disease · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcus",
+        "label": "Meningococcal disease · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "meningococcus",
+        "label": "Meningococcal disease · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "meningococcus",
+        "label": "Meningococcal disease · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal b",
+        "label": "Meningococcal B · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "meningococcal b disease",
+        "label": "Meningococcal B · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "meningococcal c",
+        "label": "Meningococcal C · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "meningococcal c",
+        "label": "Meningococcal C · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal c disease",
+        "label": "Meningococcal C · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "meningococcal c disease",
+        "label": "Meningococcal C · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal acwy",
+        "label": "Meningococcal ACWY · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal acwy disease",
+        "label": "Meningococcal ACWY · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal a",
+        "label": "Meningococcal A · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal w",
+        "label": "Meningococcal W · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "meningococcal y",
+        "label": "Meningococcal Y · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "measles",
+        "label": "Measles · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "mumps",
+        "label": "Mumps · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "parotitis",
+        "label": "Mumps · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "rubella",
+        "label": "Rubella · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "german measles",
+        "label": "Rubella · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "varicella",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "chickenpox",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "chicken pox",
+        "label": "Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "human papillomavirus infection",
+        "label": "HPV infection · HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "hpv infection",
+        "label": "HPV infection · HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "influenza",
+        "label": "Influenza vaccine",
+        "vaccine_id": 12
+    },
+    {
+        "term": "flu",
+        "label": "Influenza vaccine",
+        "vaccine_id": 12
+    },
+    {
+        "term": "respiratory syncytial virus disease",
+        "label": "RSV infection · RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "respiratory syncytial virus disease",
+        "label": "RSV infection · RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "rsv infection",
+        "label": "RSV infection · RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "rsv infection",
+        "label": "RSV infection · RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "herpes zoster",
+        "label": "Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "shingles",
+        "label": "Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "covid 19",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "covid19",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "covid",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "mpox",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "monkeypox",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "monkey pox",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "hepatitis a",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "corynebacterium diphtheriae",
+        "label": "Diphtheria · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "corynebacterium diphtheriae",
+        "label": "Diphtheria · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "corynebacterium diphtheriae",
+        "label": "Diphtheria · Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "clostridium tetani",
+        "label": "Tetanus · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "clostridium tetani",
+        "label": "Tetanus · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "clostridium tetani",
+        "label": "Tetanus · Tetanus and diphtheria vaccine (Td)",
+        "vaccine_id": 14
+    },
+    {
+        "term": "bordetella pertussis",
+        "label": "Whooping cough · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "bordetella pertussis",
+        "label": "Whooping cough · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "poliovirus",
+        "label": "Polio · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "poliovirus",
+        "label": "Polio · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "polio virus",
+        "label": "Polio · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "polio virus",
+        "label": "Polio · DTPa-IPV",
+        "vaccine_id": 2
+    },
+    {
+        "term": "haemophilus influenzae type b",
+        "label": "Hib disease · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hib",
+        "label": "Hib disease · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hepatitis b virus",
+        "label": "Hepatitis B · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hepatitis b virus",
+        "label": "Hepatitis B · Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "hbv",
+        "label": "Hepatitis B · Hexavalent",
+        "vaccine_id": 1
+    },
+    {
+        "term": "hbv",
+        "label": "Hepatitis B · Hepatitis B vaccine",
+        "vaccine_id": 3
+    },
+    {
+        "term": "rotavirus",
+        "label": "Rotavirus · Rotarix",
+        "vaccine_id": 4
+    },
+    {
+        "term": "rotavirus",
+        "label": "Rotavirus · RotaTeq",
+        "vaccine_id": 21
+    },
+    {
+        "term": "streptococcus pneumoniae",
+        "label": "Pneumococcal disease · Pneumococcal conjugate vaccine (PCV)",
+        "vaccine_id": 5
+    },
+    {
+        "term": "streptococcus pneumoniae",
+        "label": "Pneumococcal disease · Pneumococcal polysaccharide vaccine (PPSV23)",
+        "vaccine_id": 19
+    },
+    {
+        "term": "neisseria meningitidis",
+        "label": "Meningococcal disease · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "neisseria meningitidis",
+        "label": "Meningococcal disease · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "neisseria meningitidis",
+        "label": "Meningococcal disease · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "neisseria meningitidis b",
+        "label": "Meningococcal B · Meningococcal B vaccine (MenB)",
+        "vaccine_id": 6
+    },
+    {
+        "term": "neisseria meningitidis c",
+        "label": "Meningococcal C · Meningococcal C vaccine (MenC)",
+        "vaccine_id": 7
+    },
+    {
+        "term": "neisseria meningitidis c",
+        "label": "Meningococcal C · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "neisseria meningitidis a",
+        "label": "Meningococcal A · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "neisseria meningitidis w",
+        "label": "Meningococcal W · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "neisseria meningitidis y",
+        "label": "Meningococcal Y · Meningococcal ACWY vaccine (MenACWY)",
+        "vaccine_id": 8
+    },
+    {
+        "term": "measles virus",
+        "label": "Measles · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "mumps virus",
+        "label": "Mumps · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "rubella virus",
+        "label": "Rubella · MMR vaccine",
+        "vaccine_id": 9
+    },
+    {
+        "term": "varicella zoster virus",
+        "label": "Varicella-zoster virus · Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "varicella zoster virus",
+        "label": "Varicella-zoster virus · Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "vzv",
+        "label": "Varicella-zoster virus · Varicella vaccine",
+        "vaccine_id": 10
+    },
+    {
+        "term": "vzv",
+        "label": "Varicella-zoster virus · Herpes Zoster vaccine",
+        "vaccine_id": 15
+    },
+    {
+        "term": "human papillomavirus",
+        "label": "HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "hpv",
+        "label": "HPV vaccine",
+        "vaccine_id": 11
+    },
+    {
+        "term": "influenza virus",
+        "label": "Influenza vaccine",
+        "vaccine_id": 12
+    },
+    {
+        "term": "respiratory syncytial virus",
+        "label": "RSV · RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "respiratory syncytial virus",
+        "label": "RSV · RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "rsv",
+        "label": "RSV · RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    },
+    {
+        "term": "rsv",
+        "label": "RSV · RSV vaccine (adults)",
+        "vaccine_id": 20
+    },
+    {
+        "term": "sars cov 2",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "sarscov2",
+        "label": "COVID-19 vaccine",
+        "vaccine_id": 16
+    },
+    {
+        "term": "monkeypox virus",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "mpxv",
+        "label": "Mpox vaccine",
+        "vaccine_id": 17
+    },
+    {
+        "term": "hepatitis a virus",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "hav",
+        "label": "Hepatitis A vaccine",
+        "vaccine_id": 18
+    },
+    {
+        "term": "rsv immunisation",
+        "label": "RSV immunization with nirsevimab",
+        "vaccine_id": 13
+    }
+]

@@ -5846,18 +5846,6 @@ body:has(main > section.home-grid) header p {
         padding: 28px 21px 42px;
     }
 
-    .about-hero-story,
-    .about-moment-card {
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    .about-manifesto {
-        display: block;
-        overflow-wrap: anywhere;
-        width: 100%;
-    }
-
     .about-brand {
         font-size: 2.35rem;
         margin-bottom: 38px;
@@ -10543,7 +10531,7 @@ body.about-page .about-return-home a:focus {
 
 @media (max-width: 700px) {
     body.about-page .about-hero h1 {
-        font-size: clamp(2.1rem, 11vw, 3.3rem) !important;
+        font-size: clamp(2.45rem, 11vw, 3.3rem) !important;
     }
 
     body.about-page .about-promise h2 {
@@ -16384,6 +16372,7 @@ Remove only that internal margin.
     margin-top: 0;
 }
 
+
 /* ========================================================================== */
 /* PUBLIC DEMONSTRATION ENVIRONMENT                                            */
 /* ========================================================================== */
@@ -16538,14 +16527,6 @@ Remove only that internal margin.
     }
 }
 
-/* ========================================================================== */
-/* NARROW MOBILE SAFETY                                                       */
-/* ========================================================================== */
-
-/*
- * Keep the private demo journey inside very narrow phone viewports. These
- * rules only remove desktop minimum widths; wider layouts are unchanged.
- */
 @media (max-width: 400px) {
     .personal-record-header {
         align-items: center;

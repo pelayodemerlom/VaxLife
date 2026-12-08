@@ -12,13 +12,14 @@ from pathlib import Path
 from tempfile import gettempdir
 
 from cs50 import SQL
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from decision_engine import validate_vaccination
 from evidence_engine import get_vaccine_evidence
 from helpers import login_required
+from cs50p_project.project import prepare_options, search_by_prefix
 
 
 # Create the Flask application.
@@ -69,6 +70,11 @@ Session(app)
 
 # Connect the application to the selected VaxLife database.
 db = SQL(f"sqlite:///{database_path.resolve().as_posix()}")
+
+
+# Load the VaxLife 2.0 Evidence Search catalogue once at startup.
+catalog_path = BASE_DIR / "cs50p_project" / "catalog.json"
+evidence_search_options = prepare_options(catalog_path)
 
 
 @app.context_processor
@@ -1168,6 +1174,43 @@ def faq():
     """Display the public FAQ page."""
 
     return render_template("faq.html")
+
+
+@app.route("/knowledge")
+def knowledge():
+    """Display the VaxLife Knowledge Engine."""
+
+    return render_template("knowledge.html")
+
+
+@app.route("/knowledge/search")
+def evidence_search():
+    """Display the public Evidence Search interface."""
+
+    return render_template("evidence_search.html")
+
+
+@app.route("/api/evidence-search")
+def evidence_search_api():
+    """Return matching Evidence Fingerprint links as JSON."""
+
+    suggestions = search_by_prefix(
+        request.args.get("q", ""),
+        evidence_search_options,
+    )
+
+    return jsonify(
+        [
+            {
+                "label": suggestion["label"],
+                "url": url_for(
+                    "vaccine_safety_risks",
+                    vaccine_id=suggestion["vaccine_id"],
+                ),
+            }
+            for suggestion in suggestions
+        ]
+    )
 
 
 # Display the public information about VaxLife.

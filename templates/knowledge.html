@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <!-- Reuse the original VaxLife stylesheet. -->
+
+        <link
+            href="{{ url_for('static', filename='styles.css') }}"
+            rel="stylesheet"
+        >
+
+        <!-- Load the Knowledge Engine stylesheet. -->
+
+        <link
+            href="{{ url_for('static', filename='knowledge.css') }}"
+            rel="stylesheet"
+        >
+
+        <title>Knowledge Engine | VaxLife 2.0</title>
+    </head>
+
+
+    <body class="knowledge-page">
+
+        <!-- Reuse the shared VaxLife brand and Compass. -->
+
+        <header class="knowledge-header">
+
+            {% set app_brand_extra_class = "knowledge-brand" %}
+            {% include "partials/_app_brand.html" %}
+
+        </header>
+
+
+        <main class="knowledge-main">
+
+            <!-- Introduce the Knowledge Engine. -->
+
+            <section class="knowledge-introduction">
+
+                <p class="knowledge-kicker">
+                    Knowledge before action
+                </p>
+
+                <h1>VaxLife Knowledge Engine</h1>
+
+                <p class="knowledge-description">
+                    Knowledge is the foundation of informed decisions.
+                    VaxLife makes complex scientific information accessible
+                    and understandable, connecting you with reliable evidence
+                    and helping you navigate uncertainty, misinformation and bias.
+                    Because understanding your health should empower you,
+                    not overwhelm you.
+                </p>
+
+            </section>
+
+
+            <!-- Display the two Knowledge Engine capabilities. -->
+
+            <section
+                class="knowledge-grid"
+                aria-label="Knowledge Engine capabilities"
+            >
+
+                <!-- EVIDENCE SEARCH -->
+
+                <a
+                    class="knowledge-card knowledge-search-card"
+                    href="{{ url_for('evidence_search') }}"
+                >
+
+                    <svg
+                        class="knowledge-card-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="10.5"
+                            cy="10.5"
+                            r="7"
+                        ></circle>
+
+                        <path d="M16 16l5 5"></path>
+                    </svg>
+
+                    <h2>Evidence Search</h2>
+
+                    <p>
+                        Navigate the complexity of vaccination science. Search by vaccine, disease, pathogen or abbreviation and discover structured scientific evidence grounded in reliable sources.
+                    </p>
+
+                    <span class="knowledge-card-action">
+                        Explore the science &rarr;
+                    </span>
+
+                </a>
+
+
+                <!-- FREQUENTLY ASKED QUESTIONS -->
+
+                <a
+                    class="knowledge-card knowledge-faq-card"
+                    href="{{ url_for('faq') }}"
+                >
+
+                    <svg
+                        class="knowledge-card-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path
+                            d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"
+                        ></path>
+
+                        <circle
+                            cx="12"
+                            cy="17"
+                            r="0.5"
+                        ></circle>
+                    </svg>
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <p>
+                        Understanding builds trust. Discover how VaxLife works, how it interprets information, the principles behind its reasoning and the boundaries of its knowledge.
+                    </p>
+
+                    <span class="knowledge-card-action">
+                        Explore the answers &rarr;
+                    </span>
+
+                </a>
+
+            </section>
+
+        </main>
+
+
+        <!-- Reuse the shared educational and academic footer. -->
+
+        {% include "partials/_app_footer.html" %}
+
+    </body>
+
+</html>

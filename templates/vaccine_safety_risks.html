@@ -16,8 +16,15 @@
 
         <title>
             {{ evidence_fingerprint.vaccine.short_name }}
-            Evidence Fingerprint | VaxLife
+            Evidence Fingerprint | VaxLife 2.0
         </title>
+
+        <!-- VaxLife 2.0 stylesheet. -->
+        <link
+            href="{{ url_for('static', filename='knowledge.css') }}"
+            rel="stylesheet"
+        >
+
     </head>
 
     <body class="ef-page">
@@ -222,12 +229,8 @@
 
         <header class="ef-hero">
             <div class="ef-shell">
-                <a
-                    class="ef-brand"
-                    href="{{ url_for('index') }}"
-                >
-                    VaxLife
-                </a>
+                {% set app_brand_extra_class = "knowledge-brand" %}
+                {% include "partials/_app_brand.html" %}
 
                 <div class="ef-hero-grid">
                     <div class="ef-hero-copy">
@@ -493,7 +496,7 @@
             </div>
         </main>
 
-        
+
         {% set app_footer_extra_class = "ef-app-footer" %}
         {% include "partials/_app_footer.html" %}
 
